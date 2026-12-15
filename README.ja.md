@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/readme/header.png" alt="Cyberpunk Triphibious CAD: 陸・海・空を行き来する車両10台を、部品ごとのSolidCraft CADに組み直しました" width="100%">
+<img src="assets/readme/header.ja.png" alt="Cyberpunk Triphibious CAD: 陸・海・空を行き来する車両10台を、部品ごとのSolidCraft CADに組み直しました" width="100%">
 
 # Cyberpunk Triphibious CAD
 
@@ -25,7 +25,6 @@
 
 <img src="assets/readme/demo-desktop.png" alt="デスクトップ幅の3Dガレージ。境界線で分けた下書きとCAD、車両一覧と諸元" width="100%">
 
-<img src="assets/readme/demo-mobile.png" alt="スマートフォン幅の3Dガレージ" width="320">
 
 ## 🚗 車両一覧
 
@@ -48,11 +47,13 @@
 
 ## 🖼️ ギャラリー
 
-各車両のAIコンセプト画像と、下書き(左)とCAD(右)の比較です。
+各車両のAIコンセプト画像、3D下書きとCADの並置、6面の比較シートです。
 
 ### 01 KAIRO-01
 
 <img src="img/01.jpg" alt="KAIRO-01 コンセプト画像" width="480">
+
+<img src="assets/gallery/01.jpg" alt="KAIRO-01 3D下書き(左)とCAD(右)" width="100%">
 
 <img src="cars/01_kairo01/compare_draft_vs_cad.png" alt="KAIRO-01 下書きとCADの比較" width="100%">
 
@@ -60,11 +61,15 @@
 
 <img src="img/02.jpg" alt="MANTA-RAY X コンセプト画像" width="480">
 
+<img src="assets/gallery/02.jpg" alt="MANTA-RAY X 3D下書き(左)とCAD(右)" width="100%">
+
 <img src="cars/02_manta/compare_draft_vs_cad.png" alt="MANTA-RAY X 下書きとCADの比較" width="100%">
 
 ### 03 KABUTO
 
 <img src="img/03.jpg" alt="KABUTO コンセプト画像" width="480">
+
+<img src="assets/gallery/03.jpg" alt="KABUTO 3D下書き(左)とCAD(右)" width="100%">
 
 <img src="cars/03_kabuto/compare_draft_vs_cad.png" alt="KABUTO 下書きとCADの比較" width="100%">
 
@@ -72,11 +77,15 @@
 
 <img src="img/04.jpg" alt="SUZUME コンセプト画像" width="480">
 
+<img src="assets/gallery/04.jpg" alt="SUZUME 3D下書き(左)とCAD(右)" width="100%">
+
 <img src="cars/04_suzume/compare_draft_vs_cad.png" alt="SUZUME 下書きとCADの比較" width="100%">
 
 ### 05 ORCA
 
 <img src="img/05.jpg" alt="ORCA コンセプト画像" width="480">
+
+<img src="assets/gallery/05.jpg" alt="ORCA 3D下書き(左)とCAD(右)" width="100%">
 
 <img src="cars/05_orca/compare_draft_vs_cad.png" alt="ORCA 下書きとCADの比較" width="100%">
 
@@ -84,11 +93,15 @@
 
 <img src="img/06.jpg" alt="RAIJU コンセプト画像" width="480">
 
+<img src="assets/gallery/06.jpg" alt="RAIJU 3D下書き(左)とCAD(右)" width="100%">
+
 <img src="cars/06_raiju/compare_draft_vs_cad.png" alt="RAIJU 下書きとCADの比較" width="100%">
 
 ### 07 YAMATO
 
 <img src="img/07.jpg" alt="YAMATO コンセプト画像" width="480">
+
+<img src="assets/gallery/07.jpg" alt="YAMATO 3D下書き(左)とCAD(右)" width="100%">
 
 <img src="cars/07_yamato/compare_draft_vs_cad.png" alt="YAMATO 下書きとCADの比較" width="100%">
 
@@ -96,17 +109,23 @@
 
 <img src="img/08.jpg" alt="DRAGONFLY コンセプト画像" width="480">
 
+<img src="assets/gallery/08.jpg" alt="DRAGONFLY 3D下書き(左)とCAD(右)" width="100%">
+
 <img src="cars/08_dragonfly/compare_draft_vs_cad.png" alt="DRAGONFLY 下書きとCADの比較" width="100%">
 
 ### 09 SHARK JET99
 
 <img src="img/09.jpg" alt="SHARK JET99 コンセプト画像" width="480">
 
+<img src="assets/gallery/09.jpg" alt="SHARK JET99 3D下書き(左)とCAD(右)" width="100%">
+
 <img src="cars/09_shark_jet99/compare_draft_vs_cad.png" alt="SHARK JET99 下書きとCADの比較" width="100%">
 
 ### 10 AEGIS NOMAD
 
 <img src="img/10.jpg" alt="AEGIS NOMAD コンセプト画像" width="480">
+
+<img src="assets/gallery/10.jpg" alt="AEGIS NOMAD 3D下書き(左)とCAD(右)" width="100%">
 
 <img src="cars/10_aegis_nomad/compare_draft_vs_cad.png" alt="AEGIS NOMAD 下書きとCADの比較" width="100%">
 
@@ -140,7 +159,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 ~~~sh
 uv run scripts/validate.py
-uv run scripts/lint_readme_polish.py --repo . --require-demo
+uv run scripts/lint_readme_polish.py --repo .
 ~~~
 
 同じ確認をCIで push のたびに実行します。

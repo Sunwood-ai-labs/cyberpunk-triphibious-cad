@@ -8,7 +8,7 @@ Ten fictional land, sea and air vehicles, rebuilt part by part as closed SolidCr
 
 [![CI status](https://github.com/Sunwood-ai-labs/cyberpunk-triphibious-cad/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Sunwood-ai-labs/cyberpunk-triphibious-cad/actions/workflows/ci.yml) [![Latest release](https://img.shields.io/github/v/release/Sunwood-ai-labs/cyberpunk-triphibious-cad)](https://github.com/Sunwood-ai-labs/cyberpunk-triphibious-cad/releases/latest) [![MIT license](https://img.shields.io/github/license/Sunwood-ai-labs/cyberpunk-triphibious-cad)](https://github.com/Sunwood-ai-labs/cyberpunk-triphibious-cad/blob/main/LICENSE)
 
-[![English README](https://img.shields.io/badge/README-English-52d6c8)](README.md) [![日本語 README](https://img.shields.io/badge/README-日本語-52d6c8)](README.ja.md) [![Live 3D garage](https://img.shields.io/badge/Live-3D%20garage-ededed)](https://sunwood-ai-labs.github.io/cyberpunk-triphibious-cad/)
+[![English README](https://img.shields.io/badge/README-English-52d6c8)](README.md) [![日本語 README](https://img.shields.io/badge/README-日本語-52d6c8)](README.ja.md) [![Live 3D garage](https://img.shields.io/badge/Live-3D%20garage-ededed)](https://sunwood-ai-labs.github.io/cyberpunk-triphibious-cad/?lang=en)
 
 </div>
 
@@ -21,11 +21,10 @@ Ten fictional land, sea and air vehicles, rebuilt part by part as closed SolidCr
 
 ## 🎬 Live demo
 
-Open the [3D garage](https://sunwood-ai-labs.github.io/cyberpunk-triphibious-cad/) and pick a vehicle on the left. Drag the divider to compare the draft (left) with the CAD (right). Keys: ← → switch vehicles, 1–4 switch the view mode, V cycles the viewpoint.
+Open the [3D garage](https://sunwood-ai-labs.github.io/cyberpunk-triphibious-cad/?lang=en) and pick a vehicle on the left. Drag the divider to compare the draft (left) with the CAD (right). Keys: ← → switch vehicles, 1–4 switch the view mode, V cycles the viewpoint.
 
-<img src="assets/readme/demo-desktop.png" alt="3D garage on a desktop screen: draft and CAD of one vehicle split by a divider, with the vehicle list and specs" width="100%">
+<img src="assets/readme/demo-desktop.en.png" alt="3D garage on a desktop screen: draft and CAD of one vehicle split by a divider, with the vehicle list and specs" width="100%">
 
-<img src="assets/readme/demo-mobile.png" alt="3D garage on a phone screen" width="320">
 
 ## 🚗 Vehicles
 
@@ -48,11 +47,13 @@ Dimensions are the STEP bounding box in millimetres. IoU is the silhouette inter
 
 ## 🖼️ Gallery
 
-Each vehicle: the AI concept image, then the draft (left) beside the CAD (right).
+Each vehicle: the AI concept image, the 3D draft beside its CAD, and the six-view comparison sheet.
 
 ### 01 KAIRO-01
 
 <img src="img/01.jpg" alt="KAIRO-01 concept image" width="480">
+
+<img src="assets/gallery/01.en.jpg" alt="KAIRO-01 3D draft (left) and CAD (right)" width="100%">
 
 <img src="cars/01_kairo01/compare_draft_vs_cad.png" alt="KAIRO-01 draft vs CAD" width="100%">
 
@@ -60,11 +61,15 @@ Each vehicle: the AI concept image, then the draft (left) beside the CAD (right)
 
 <img src="img/02.jpg" alt="MANTA-RAY X concept image" width="480">
 
+<img src="assets/gallery/02.en.jpg" alt="MANTA-RAY X 3D draft (left) and CAD (right)" width="100%">
+
 <img src="cars/02_manta/compare_draft_vs_cad.png" alt="MANTA-RAY X draft vs CAD" width="100%">
 
 ### 03 KABUTO
 
 <img src="img/03.jpg" alt="KABUTO concept image" width="480">
+
+<img src="assets/gallery/03.en.jpg" alt="KABUTO 3D draft (left) and CAD (right)" width="100%">
 
 <img src="cars/03_kabuto/compare_draft_vs_cad.png" alt="KABUTO draft vs CAD" width="100%">
 
@@ -72,11 +77,15 @@ Each vehicle: the AI concept image, then the draft (left) beside the CAD (right)
 
 <img src="img/04.jpg" alt="SUZUME concept image" width="480">
 
+<img src="assets/gallery/04.en.jpg" alt="SUZUME 3D draft (left) and CAD (right)" width="100%">
+
 <img src="cars/04_suzume/compare_draft_vs_cad.png" alt="SUZUME draft vs CAD" width="100%">
 
 ### 05 ORCA
 
 <img src="img/05.jpg" alt="ORCA concept image" width="480">
+
+<img src="assets/gallery/05.en.jpg" alt="ORCA 3D draft (left) and CAD (right)" width="100%">
 
 <img src="cars/05_orca/compare_draft_vs_cad.png" alt="ORCA draft vs CAD" width="100%">
 
@@ -84,11 +93,15 @@ Each vehicle: the AI concept image, then the draft (left) beside the CAD (right)
 
 <img src="img/06.jpg" alt="RAIJU concept image" width="480">
 
+<img src="assets/gallery/06.en.jpg" alt="RAIJU 3D draft (left) and CAD (right)" width="100%">
+
 <img src="cars/06_raiju/compare_draft_vs_cad.png" alt="RAIJU draft vs CAD" width="100%">
 
 ### 07 YAMATO
 
 <img src="img/07.jpg" alt="YAMATO concept image" width="480">
+
+<img src="assets/gallery/07.en.jpg" alt="YAMATO 3D draft (left) and CAD (right)" width="100%">
 
 <img src="cars/07_yamato/compare_draft_vs_cad.png" alt="YAMATO draft vs CAD" width="100%">
 
@@ -96,17 +109,23 @@ Each vehicle: the AI concept image, then the draft (left) beside the CAD (right)
 
 <img src="img/08.jpg" alt="DRAGONFLY concept image" width="480">
 
+<img src="assets/gallery/08.en.jpg" alt="DRAGONFLY 3D draft (left) and CAD (right)" width="100%">
+
 <img src="cars/08_dragonfly/compare_draft_vs_cad.png" alt="DRAGONFLY draft vs CAD" width="100%">
 
 ### 09 SHARK JET99
 
 <img src="img/09.jpg" alt="SHARK JET99 concept image" width="480">
 
+<img src="assets/gallery/09.en.jpg" alt="SHARK JET99 3D draft (left) and CAD (right)" width="100%">
+
 <img src="cars/09_shark_jet99/compare_draft_vs_cad.png" alt="SHARK JET99 draft vs CAD" width="100%">
 
 ### 10 AEGIS NOMAD
 
 <img src="img/10.jpg" alt="AEGIS NOMAD concept image" width="480">
+
+<img src="assets/gallery/10.en.jpg" alt="AEGIS NOMAD 3D draft (left) and CAD (right)" width="100%">
 
 <img src="cars/10_aegis_nomad/compare_draft_vs_cad.png" alt="AEGIS NOMAD draft vs CAD" width="100%">
 
@@ -140,7 +159,7 @@ Every file is covered by a SHA-256 in the manifest. The check below also reads e
 
 ~~~sh
 uv run scripts/validate.py
-uv run scripts/lint_readme_polish.py --repo . --require-demo
+uv run scripts/lint_readme_polish.py --repo .
 ~~~
 
 The same checks run in CI on every push.

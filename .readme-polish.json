@@ -18,9 +18,9 @@
       "link": "https://github.com/Sunwood-ai-labs/cyberpunk-triphibious-cad/blob/main/LICENSE"
     }
   ],
-  "demo": {
-    "url": "https://sunwood-ai-labs.github.io/cyberpunk-triphibious-cad/",
-    "desktop": "assets/readme/demo-desktop.png",
-    "mobile": "assets/readme/demo-mobile.png"
+  "locales": {
+    "README.ja.md": {
+      "header": "assets/readme/header.ja.png"
+    }
   }
 }
