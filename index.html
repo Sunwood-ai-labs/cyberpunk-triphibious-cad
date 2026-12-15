@@ -1,0 +1,47 @@
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>SolidCraft / Triphibious Garage</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#101821;color:#e6edf3;font:14px system-ui}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 3vw}header{border-bottom:1px solid #33424f}b{font-size:21px;letter-spacing:.08em}small,span{color:#89e0d8}a,button,select{color:inherit;text-decoration:none;background:#233240;border:1px solid #405361;border-radius:5px;padding:8px 12px;cursor:pointer}button.on,a:hover{color:#071c23;background:#81e3d7}header a:first-of-type{margin-left:auto}input{accent-color:#78dfd5;vertical-align:middle;width:98px}#stage{height:calc(100dvh - 200px);min-height:380px;position:relative;background:#dde4e8;overflow:hidden}canvas{display:block;touch-action:none}em{position:absolute;color:#293b49;font:600 13px monospace;letter-spacing:.06em;padding:12px;pointer-events:none}footer{color:#acc1ce}body.print nav,body.print footer{display:none}body.print #stage{height:calc(100vh - 68px)}body.print header{height:68px}body.print header a{display:none}@media(max-width:720px){header a:first-of-type{margin:0}#stage{height:65dvh}nav{gap:5px}em{font-size:11px}}#fleet{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;padding:10px 3vw 0}#fleet button{padding:8px 2px;font:600 12px system-ui}#fleet strong{display:block;font:13px monospace;margin-bottom:4px}button:disabled{opacity:.4}#stage{height:calc(100dvh - 265px)}@media(max-width:950px){#fleet{grid-template-columns:repeat(5,1fr)}#fleet button{font-size:10px}header,nav,footer{padding:9px 3vw;gap:6px}a,button,select{padding:6px 8px}#stage{height:52dvh;min-height:310px}small{font-size:11px}}</style><link rel=icon href="data:,">
+<header><b>SolidCraft</b><small>Loading…</small><a download>STEP ↓</a><a download>STL ↓</a><a download>GLB ↓</a><a download>.SC ↓</a></header>
+<div id=fleet></div>
+<nav><button class=on>並列</button><button>重ね合わせ</button><button>CAD</button><select id=view></select><label>CAD透過 <input id=alpha type=range value=0 max=95></label><label><input style="width:auto" id=wire type=checkbox>ワイヤー</label><label><input style="width:auto" id=parts type=checkbox>部品色</label><label>断面 X <input id=slice type=range min=-101 max=101 value=101></label></nav>
+<div id=stage></div><footer><span></span>ドラッグで回転 · ピンチで拡大 <a id=compare>比較画像</a><a id=check>検証結果</a><a href="compare_all_10_cad.png">全10台</a></footer>
+<script type=importmap>{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type=module>
+import * as T from 'three';import {GLTFLoader} from './vendor/GLTFLoader.js';import {OrbitControls} from './vendor/OrbitControls.js';
+const $=id=>document.getElementById(id),stage=$('stage'),r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}),cam=new T.OrthographicCamera(-1,1,1,-1,.1,2000),ctl=new OrbitControls(cam,r.domElement),scene=new T.Scene(),clip=new T.Plane(new T.Vector3(-1,0,0),101),buttons=[...document.querySelectorAll('button')],sheet='';
+stage.append(r.domElement);r.localClippingEnabled=true;r.autoClear=false;r.setPixelRatio(Math.min(devicePixelRatio, 2));ctl.enablePan=false;ctl.minZoom=.5;ctl.maxZoom=8;
+const dirs=[[0,0,1],[.83,.54,1],[1,0,0],[.83,.54,-1],[0,0,-1],[0,1,.0001]],labels=['FRONT','FRONT ¾','SIDE','REAR ¾','REAR','TOP'];labels.forEach((l,i)=>$('view').add(new Option(l,i)));$('view').value=1;
+const fleet=await (await fetch('cars/manifest.json')).json();
+const car=fleet.find(v=>v.id===new URLSearchParams(location.search).get('car'))||fleet[0];
+const base=car.path+'/';
+for(const v of fleet){
+ const b=document.createElement('button');b.innerHTML='<strong>'+v.id+'</strong>'+v.name;
+ b.classList.toggle('on',car===v);b.onclick=()=>location.search='?car='+v.id+(new URLSearchParams(location.search).has('draft')?'&draft':'');$('fleet').append(b)
+}
+document.querySelector('b').textContent=car.id+' / '+car.name;
+document.querySelector('small').textContent='SOLIDCRAFT   ·   '+car.valid_solids+' SOLIDS   ·   IoU 上 / 側 / 前  '+['top','side','front'].map(k=>(100*car.iou[k]).toFixed(1)+'%').join(' / ');
+document.querySelector('footer span').textContent='XYZ  '+car.dimensions_xyz_mm.map(n=>n.toFixed(1)).join(' × ')+' mm';
+document.querySelectorAll('header a').forEach((a,i)=>a.href=base+'model.'+['step','stl','glb','sc'][i]);
+$('compare').href=base+'compare_draft_vs_cad.png';$('check').href=base+'checks.json';
+const loader=new GLTFLoader(),drafts=location.hostname.endsWith('.ts.net')||new URLSearchParams(location.search).has('draft');
+const [draft,cad]=await Promise.all([drafts?loader.loadAsync(base+'draft.glb').catch(()=>null):null,loader.loadAsync(base+'model.glb')]);
+const d=draft?.scene||new T.Group(),c=cad.scene;
+let mode=draft?0:2;
+buttons.forEach((b,i)=>{b.disabled=!draft&&i<2;b.classList.toggle('on',i===mode)});
+d.scale.multiplyScalar(100);c.scale.multiplyScalar(1000);scene.add(d,c,new T.HemisphereLight(0xffffff,0xb4c3d9,1.28));
+for(let [x,y,z,i] of [[3,6,4,1.4],[-4,2,-4,1.1],[0,-3,1,.5]]){let l=new T.DirectionalLight(0xffffff,i);l.position.set(x,y,z);scene.add(l)}
+let meshes=[];c.traverse(m=>{if(m.isMesh){m.material=m.material.clone();meshes.push(m);m.userData.base=m.material.color.clone();m.material.side=T.DoubleSide}});d.traverse(m=>{if(m.isMesh)m.material.clippingPlanes=[clip]});
+function pose(i){cam.position.set(...dirs[i]).normalize().multiplyScalar(420);cam.lookAt(0,0,0)}
+function draw(){
+ const W=stage.clientWidth,H=stage.clientHeight,portrait=W<650,grid=sheet==='six',duo=sheet==='duo',cols=grid?4:duo?2:mode||portrait?1:2,rows=grid?3:duo?1:!mode&&portrait?2:1,w=W/cols,h=H/rows;
+ stage.querySelectorAll('em').forEach(e=>e.remove());r.setSize(W,H);r.setScissorTest(true);clip.constant=+$('slice').value;
+ for(let i=0;i<cols*rows;i++){
+ let side=grid?i%2:duo?i+1:mode?mode===1?2:1:i,angle=grid?i>>1:1,x=i%cols*w,y=Math.floor(i/cols)*h;
+ if(grid||duo)pose(angle);d.visible=side!==1;c.visible=side!==0;
+ meshes.forEach((m,j)=>{let a=m.material;a.opacity=side===2?.48*(1-$('alpha').value/100):1-$('alpha').value/100;a.transparent=a.opacity<1;a.depthWrite=!a.transparent;a.clippingPlanes=[clip];a.wireframe=$('wire').checked;if(side===2)a.color.set(0x00e6df);else if($('parts').checked||duo)a.color.setHSL((j*.618)%1,.62,.55);else a.color.copy(m.userData.base)});
+ let half=Math.max(132*h/w,portrait?80:99);if(grid)half=Math.max(113*h/w,[52,93,51,93,52,111][angle]);cam.top=half;cam.bottom=-half;cam.right=half*w/h;cam.left=-cam.right;cam.updateProjectionMatrix();
+ r.setViewport(x,H-y-h,w,h);r.setScissor(x,H-y-h,w-1,h-1);r.setClearColor(side===0?0xd4dce1:0xe7edf0);r.clear();r.render(scene,cam);
+ const e=document.createElement('em');e.style.left=x+'px';e.style.top=y+'px';e.textContent=(grid?labels[angle]+' / ':'')+['DRAFT','CAD'+(duo?' · PARTS':''),'OVERLAY'][side];stage.append(e)
+ }}
+if(sheet)document.body.className='print';pose(1);ctl.update();ctl.addEventListener('change',draw);buttons.forEach((b,i)=>b.onclick=()=>{mode=i;buttons.forEach(x=>x.classList.toggle('on',x===b));draw()});$('view').onchange=()=>{pose(+$('view').value);cam.zoom=1;ctl.update();draw()};document.querySelectorAll('input').forEach(e=>e.oninput=draw);window.onresize=draw;draw();window.ready=meshes.length;window.carId=car.id;
+</script></html>
+
