@@ -304,3 +304,48 @@ setMode(S.mode);pose();ctl.update();
 const start=Math.max(0,fleet.findIndex(c=>c.id===q.get('car')));
 await select(start,false);
 </script>
+<script>
+/* English UI: add ?lang=en. Japanese stays the default. */
+(()=>{
+if(new URLSearchParams(location.search).get('lang')!=='en')return;
+document.documentElement.lang='en';
+const SUB=[
+['Cyberpunk Rally Garage — 10台のSolidCraft CAD','Cyberpunk Rally Garage — 10 SolidCraft CAD models'],
+['AI生成の3D下書きを、部品別のSolidCraft CADに組み直した10台','Ten AI-generated 3D drafts, rebuilt part by part as SolidCraft CAD'],
+['斜め前 (FRONT ¾)','Front ¾'],['斜め後ろ (REAR ¾)','Rear ¾'],['正面 (FRONT)','Front'],['側面 (SIDE)','Side'],['背面 (REAR)','Rear'],['真上 (TOP)','Top'],
+['ドラッグで回転 / ホイール・ピンチで拡大','Drag to rotate · wheel or pinch to zoom'],
+['下書き + CAD(水色)','Draft + CAD (cyan)'],
+['読み込みに失敗しました。再読み込みしてください。','Failed to load. Please reload.'],
+['を読み込み中','  loading'],
+['陸海空の車 10台','Land · sea · air (10)'],['ラリーカー 10台','Rally cars (10)'],
+['陸海空の車','Land/sea/air vehicle'],['ラリーカー','Rally car'],
+['AI生成の3D下書き','AI-generated 3D draft'],
+['下書きとCADの境界','Draft/CAD divider'],['下書きとCADの比較画像','Draft vs CAD comparison image'],['下書きとCAD','Draft & CAD'],
+['下書きとの輪郭一致 (IoU)','Silhouette match with the draft (IoU)'],
+['青い目盛り','The blue tick'],
+['は 90%。投影した輪郭の重なりで、内部構造や製造適性の評価ではありません。',' marks 90%. IoU compares projected silhouettes only; it says nothing about internal geometry or manufacturability.'],
+['部品間の干渉は未検証です。バンパー・フェンダー・タイヤ溝は下書きより角張って簡略化しています。','Part-to-part interference is not verified. Bumpers, fenders and tyre tread are simpler and more angular than the draft.'],
+['元のコンセプト画像(AI生成)','Original concept image (AI generated)'],['のコンセプト画像',' concept image'],
+['検証結果 (checks.json)','Checks (checks.json)'],
+['外形寸法 X × Y × Z (mm)','Dimensions X × Y × Z (mm)'],['全長','Length'],
+['CAD部品数','CAD parts'],['無効ソリッド','Invalid solids'],
+['部品ごとに色分け','Colour by part'],['ワイヤーフレーム','Wireframe'],['CADの透過','CAD transparency'],['断面(X方向)','Section (X)'],
+['表示設定','Display'],['表示モード','View mode'],['ダウンロード','Downloads'],
+['部品',' parts'],['並べて','Side by side'],['重ねる','Overlay'],['CADのみ','CAD only'],
+['下書き','Draft'],['全体','Whole'],['車種','Vehicles'],['視点','viewpoint'],['表示','view'],['車','vehicle'],
+['斜め前','Front ¾'],['斜め後ろ','Rear ¾'],['正面','Front'],['側面','Side'],['背面','Rear'],['真上','Top']];
+const EX={'上':'Top','側':'Side','前':'Front','視点':'Viewpoint'};
+const J=/[\u3040-\u30ff\u4e00-\u9fff]/;
+const tx=s=>{const t=s.trim();if(EX[t])return s.replace(t,EX[t]);for(const[a,b]of SUB)if(s.includes(a))s=s.split(a).join(b);return s};
+let busy=false;
+function run(root){
+ if(busy)return;busy=true;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode())if(J.test(n.nodeValue)){const v=tx(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}
+ root.querySelectorAll?.('[aria-label],[alt],[title]').forEach(e=>{for(const a of['aria-label','alt','title']){const v=e.getAttribute(a);if(v&&J.test(v))e.setAttribute(a,tx(v))}});
+ if(J.test(document.title))document.title=tx(document.title);
+ busy=false}
+run(document.body);
+new MutationObserver(()=>run(document.body)).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-label','alt','title']});
+})();
+</script>
