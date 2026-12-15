@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Car outline with a dimension line">
+<rect width="256" height="256" rx="48" fill="#19191b"/>
+<g transform="translate(8 76) scale(1)"><g fill="none" stroke="#52d6c8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M18 66 L30 50 L72 44 L98 24 L160 24 L188 44 L222 50 L232 66 L232 74 L18 74 Z"/>
+<path d="M104 31 L154 31 L170 44 L86 44 Z"/>
+<circle cx="70" cy="74" r="14" fill="#0f0f10"/><circle cx="182" cy="74" r="14" fill="#0f0f10"/>
+<path d="M18 96 H232 M18 90 V102 M232 90 V102" stroke-width="2" stroke="#85858b"/>
+</g></g>
+</svg>

@@ -1,0 +1,26 @@
+{
+  "readmes": [
+    "README.md",
+    "README.ja.md"
+  ],
+  "header": "assets/readme/header.png",
+  "badges": [
+    {
+      "image": "https://github.com/Sunwood-ai-labs/cyberpunk-triphibious-cad/actions/workflows/ci.yml/badge.svg?branch=main",
+      "link": "https://github.com/Sunwood-ai-labs/cyberpunk-triphibious-cad/actions/workflows/ci.yml"
+    },
+    {
+      "image": "https://img.shields.io/github/v/release/Sunwood-ai-labs/cyberpunk-triphibious-cad",
+      "link": "https://github.com/Sunwood-ai-labs/cyberpunk-triphibious-cad/releases/latest"
+    },
+    {
+      "image": "https://img.shields.io/github/license/Sunwood-ai-labs/cyberpunk-triphibious-cad",
+      "link": "https://github.com/Sunwood-ai-labs/cyberpunk-triphibious-cad/blob/main/LICENSE"
+    }
+  ],
+  "demo": {
+    "url": "https://sunwood-ai-labs.github.io/cyberpunk-triphibious-cad/",
+    "desktop": "assets/readme/demo-desktop.png",
+    "mobile": "assets/readme/demo-mobile.png"
+  }
+}
