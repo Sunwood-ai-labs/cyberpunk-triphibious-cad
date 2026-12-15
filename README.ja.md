@@ -46,6 +46,70 @@
 
 [全ファイルのSHA-256つきマニフェスト](cars/manifest.json)
 
+## 🖼️ ギャラリー
+
+各車両のAIコンセプト画像と、下書き(左)とCAD(右)の比較です。
+
+### 01 KAIRO-01
+
+<img src="img/01.jpg" alt="KAIRO-01 コンセプト画像" width="480">
+
+<img src="cars/01_kairo01/compare_draft_vs_cad.png" alt="KAIRO-01 下書きとCADの比較" width="100%">
+
+### 02 MANTA-RAY X
+
+<img src="img/02.jpg" alt="MANTA-RAY X コンセプト画像" width="480">
+
+<img src="cars/02_manta/compare_draft_vs_cad.png" alt="MANTA-RAY X 下書きとCADの比較" width="100%">
+
+### 03 KABUTO
+
+<img src="img/03.jpg" alt="KABUTO コンセプト画像" width="480">
+
+<img src="cars/03_kabuto/compare_draft_vs_cad.png" alt="KABUTO 下書きとCADの比較" width="100%">
+
+### 04 SUZUME
+
+<img src="img/04.jpg" alt="SUZUME コンセプト画像" width="480">
+
+<img src="cars/04_suzume/compare_draft_vs_cad.png" alt="SUZUME 下書きとCADの比較" width="100%">
+
+### 05 ORCA
+
+<img src="img/05.jpg" alt="ORCA コンセプト画像" width="480">
+
+<img src="cars/05_orca/compare_draft_vs_cad.png" alt="ORCA 下書きとCADの比較" width="100%">
+
+### 06 RAIJU
+
+<img src="img/06.jpg" alt="RAIJU コンセプト画像" width="480">
+
+<img src="cars/06_raiju/compare_draft_vs_cad.png" alt="RAIJU 下書きとCADの比較" width="100%">
+
+### 07 YAMATO
+
+<img src="img/07.jpg" alt="YAMATO コンセプト画像" width="480">
+
+<img src="cars/07_yamato/compare_draft_vs_cad.png" alt="YAMATO 下書きとCADの比較" width="100%">
+
+### 08 DRAGONFLY
+
+<img src="img/08.jpg" alt="DRAGONFLY コンセプト画像" width="480">
+
+<img src="cars/08_dragonfly/compare_draft_vs_cad.png" alt="DRAGONFLY 下書きとCADの比較" width="100%">
+
+### 09 SHARK JET99
+
+<img src="img/09.jpg" alt="SHARK JET99 コンセプト画像" width="480">
+
+<img src="cars/09_shark_jet99/compare_draft_vs_cad.png" alt="SHARK JET99 下書きとCADの比較" width="100%">
+
+### 10 AEGIS NOMAD
+
+<img src="img/10.jpg" alt="AEGIS NOMAD コンセプト画像" width="480">
+
+<img src="cars/10_aegis_nomad/compare_draft_vs_cad.png" alt="AEGIS NOMAD 下書きとCADの比較" width="100%">
+
 ## 🧰 ファイル形式
 
 |ファイル|用途|

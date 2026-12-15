@@ -46,6 +46,70 @@ Dimensions are the STEP bounding box in millimetres. IoU is the silhouette inter
 
 [Manifest with SHA-256 of every file](cars/manifest.json)
 
+## 🖼️ Gallery
+
+Each vehicle: the AI concept image, then the draft (left) beside the CAD (right).
+
+### 01 KAIRO-01
+
+<img src="img/01.jpg" alt="KAIRO-01 concept image" width="480">
+
+<img src="cars/01_kairo01/compare_draft_vs_cad.png" alt="KAIRO-01 draft vs CAD" width="100%">
+
+### 02 MANTA-RAY X
+
+<img src="img/02.jpg" alt="MANTA-RAY X concept image" width="480">
+
+<img src="cars/02_manta/compare_draft_vs_cad.png" alt="MANTA-RAY X draft vs CAD" width="100%">
+
+### 03 KABUTO
+
+<img src="img/03.jpg" alt="KABUTO concept image" width="480">
+
+<img src="cars/03_kabuto/compare_draft_vs_cad.png" alt="KABUTO draft vs CAD" width="100%">
+
+### 04 SUZUME
+
+<img src="img/04.jpg" alt="SUZUME concept image" width="480">
+
+<img src="cars/04_suzume/compare_draft_vs_cad.png" alt="SUZUME draft vs CAD" width="100%">
+
+### 05 ORCA
+
+<img src="img/05.jpg" alt="ORCA concept image" width="480">
+
+<img src="cars/05_orca/compare_draft_vs_cad.png" alt="ORCA draft vs CAD" width="100%">
+
+### 06 RAIJU
+
+<img src="img/06.jpg" alt="RAIJU concept image" width="480">
+
+<img src="cars/06_raiju/compare_draft_vs_cad.png" alt="RAIJU draft vs CAD" width="100%">
+
+### 07 YAMATO
+
+<img src="img/07.jpg" alt="YAMATO concept image" width="480">
+
+<img src="cars/07_yamato/compare_draft_vs_cad.png" alt="YAMATO draft vs CAD" width="100%">
+
+### 08 DRAGONFLY
+
+<img src="img/08.jpg" alt="DRAGONFLY concept image" width="480">
+
+<img src="cars/08_dragonfly/compare_draft_vs_cad.png" alt="DRAGONFLY draft vs CAD" width="100%">
+
+### 09 SHARK JET99
+
+<img src="img/09.jpg" alt="SHARK JET99 concept image" width="480">
+
+<img src="cars/09_shark_jet99/compare_draft_vs_cad.png" alt="SHARK JET99 draft vs CAD" width="100%">
+
+### 10 AEGIS NOMAD
+
+<img src="img/10.jpg" alt="AEGIS NOMAD concept image" width="480">
+
+<img src="cars/10_aegis_nomad/compare_draft_vs_cad.png" alt="AEGIS NOMAD draft vs CAD" width="100%">
+
 ## 🧰 File formats
 
 |File|Use|
