@@ -7,6 +7,7 @@
 !/compare_all_10_cad.png
 !/garage_all_10_viewer.png
 !/vendor/
+!/img/
 !/cars/
 /cars/*
 !/cars/manifest.json
@@ -16,6 +17,7 @@
 !/cars/*/model.step
 !/cars/*/model.stl
 !/cars/*/model.glb
+!/cars/*/draft.glb
 !/cars/*/model.json
 !/cars/*/checks.json
 !/cars/*/measurements.json
@@ -26,4 +28,9 @@
 *.bak
 test.*
 *.obj
-draft.glb
+!/assets/
+!/scripts/
+!/.github/
+!/.readme-polish.json
+!/CONTRIBUTING.md
+!/README.ja.md

@@ -1,47 +1,306 @@
-<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>SolidCraft / Triphibious Garage</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#101821;color:#e6edf3;font:14px system-ui}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 3vw}header{border-bottom:1px solid #33424f}b{font-size:21px;letter-spacing:.08em}small,span{color:#89e0d8}a,button,select{color:inherit;text-decoration:none;background:#233240;border:1px solid #405361;border-radius:5px;padding:8px 12px;cursor:pointer}button.on,a:hover{color:#071c23;background:#81e3d7}header a:first-of-type{margin-left:auto}input{accent-color:#78dfd5;vertical-align:middle;width:98px}#stage{height:calc(100dvh - 200px);min-height:380px;position:relative;background:#dde4e8;overflow:hidden}canvas{display:block;touch-action:none}em{position:absolute;color:#293b49;font:600 13px monospace;letter-spacing:.06em;padding:12px;pointer-events:none}footer{color:#acc1ce}body.print nav,body.print footer{display:none}body.print #stage{height:calc(100vh - 68px)}body.print header{height:68px}body.print header a{display:none}@media(max-width:720px){header a:first-of-type{margin:0}#stage{height:65dvh}nav{gap:5px}em{font-size:11px}}#fleet{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;padding:10px 3vw 0}#fleet button{padding:8px 2px;font:600 12px system-ui}#fleet strong{display:block;font:13px monospace;margin-bottom:4px}button:disabled{opacity:.4}#stage{height:calc(100dvh - 265px)}@media(max-width:950px){#fleet{grid-template-columns:repeat(5,1fr)}#fleet button{font-size:10px}header,nav,footer{padding:9px 3vw;gap:6px}a,button,select{padding:6px 8px}#stage{height:52dvh;min-height:310px}small{font-size:11px}}</style><link rel=icon href="data:,">
-<header><b>SolidCraft</b><small>Loading…</small><a download>STEP ↓</a><a download>STL ↓</a><a download>GLB ↓</a><a download>.SC ↓</a></header>
-<div id=fleet></div>
-<nav><button class=on>並列</button><button>重ね合わせ</button><button>CAD</button><select id=view></select><label>CAD透過 <input id=alpha type=range value=0 max=95></label><label><input style="width:auto" id=wire type=checkbox>ワイヤー</label><label><input style="width:auto" id=parts type=checkbox>部品色</label><label>断面 X <input id=slice type=range min=-101 max=101 value=101></label></nav>
-<div id=stage></div><footer><span></span>ドラッグで回転 · ピンチで拡大 <a id=compare>比較画像</a><a id=check>検証結果</a><a href="compare_all_10_cad.png">全10台</a></footer>
-<script type=importmap>{"imports":{"three":"./vendor/three.module.js"}}</script>
-<script type=module>
-import * as T from 'three';import {GLTFLoader} from './vendor/GLTFLoader.js';import {OrbitControls} from './vendor/OrbitControls.js';
-const $=id=>document.getElementById(id),stage=$('stage'),r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}),cam=new T.OrthographicCamera(-1,1,1,-1,.1,2000),ctl=new OrbitControls(cam,r.domElement),scene=new T.Scene(),clip=new T.Plane(new T.Vector3(-1,0,0),101),buttons=[...document.querySelectorAll('button')],sheet='';
-stage.append(r.domElement);r.localClippingEnabled=true;r.autoClear=false;r.setPixelRatio(Math.min(devicePixelRatio, 2));ctl.enablePan=false;ctl.minZoom=.5;ctl.maxZoom=8;
-const dirs=[[0,0,1],[.83,.54,1],[1,0,0],[.83,.54,-1],[0,0,-1],[0,1,.0001]],labels=['FRONT','FRONT ¾','SIDE','REAR ¾','REAR','TOP'];labels.forEach((l,i)=>$('view').add(new Option(l,i)));$('view').value=1;
-const fleet=await (await fetch('cars/manifest.json')).json();
-const car=fleet.find(v=>v.id===new URLSearchParams(location.search).get('car'))||fleet[0];
-const base=car.path+'/';
-for(const v of fleet){
- const b=document.createElement('button');b.innerHTML='<strong>'+v.id+'</strong>'+v.name;
- b.classList.toggle('on',car===v);b.onclick=()=>location.search='?car='+v.id+(new URLSearchParams(location.search).has('draft')?'&draft':'');$('fleet').append(b)
-}
-document.querySelector('b').textContent=car.id+' / '+car.name;
-document.querySelector('small').textContent='SOLIDCRAFT   ·   '+car.valid_solids+' SOLIDS   ·   IoU 上 / 側 / 前  '+['top','side','front'].map(k=>(100*car.iou[k]).toFixed(1)+'%').join(' / ');
-document.querySelector('footer span').textContent='XYZ  '+car.dimensions_xyz_mm.map(n=>n.toFixed(1)).join(' × ')+' mm';
-document.querySelectorAll('header a').forEach((a,i)=>a.href=base+'model.'+['step','stl','glb','sc'][i]);
-$('compare').href=base+'compare_draft_vs_cad.png';$('check').href=base+'checks.json';
-const loader=new GLTFLoader(),drafts=location.hostname.endsWith('.ts.net')||new URLSearchParams(location.search).has('draft');
-const [draft,cad]=await Promise.all([drafts?loader.loadAsync(base+'draft.glb').catch(()=>null):null,loader.loadAsync(base+'model.glb')]);
-const d=draft?.scene||new T.Group(),c=cad.scene;
-let mode=draft?0:2;
-buttons.forEach((b,i)=>{b.disabled=!draft&&i<2;b.classList.toggle('on',i===mode)});
-d.scale.multiplyScalar(100);c.scale.multiplyScalar(1000);scene.add(d,c,new T.HemisphereLight(0xffffff,0xb4c3d9,1.28));
-for(let [x,y,z,i] of [[3,6,4,1.4],[-4,2,-4,1.1],[0,-3,1,.5]]){let l=new T.DirectionalLight(0xffffff,i);l.position.set(x,y,z);scene.add(l)}
-let meshes=[];c.traverse(m=>{if(m.isMesh){m.material=m.material.clone();meshes.push(m);m.userData.base=m.material.color.clone();m.material.side=T.DoubleSide}});d.traverse(m=>{if(m.isMesh)m.material.clippingPlanes=[clip]});
-function pose(i){cam.position.set(...dirs[i]).normalize().multiplyScalar(420);cam.lookAt(0,0,0)}
-function draw(){
- const W=stage.clientWidth,H=stage.clientHeight,portrait=W<650,grid=sheet==='six',duo=sheet==='duo',cols=grid?4:duo?2:mode||portrait?1:2,rows=grid?3:duo?1:!mode&&portrait?2:1,w=W/cols,h=H/rows;
- stage.querySelectorAll('em').forEach(e=>e.remove());r.setSize(W,H);r.setScissorTest(true);clip.constant=+$('slice').value;
- for(let i=0;i<cols*rows;i++){
- let side=grid?i%2:duo?i+1:mode?mode===1?2:1:i,angle=grid?i>>1:1,x=i%cols*w,y=Math.floor(i/cols)*h;
- if(grid||duo)pose(angle);d.visible=side!==1;c.visible=side!==0;
- meshes.forEach((m,j)=>{let a=m.material;a.opacity=side===2?.48*(1-$('alpha').value/100):1-$('alpha').value/100;a.transparent=a.opacity<1;a.depthWrite=!a.transparent;a.clippingPlanes=[clip];a.wireframe=$('wire').checked;if(side===2)a.color.set(0x00e6df);else if($('parts').checked||duo)a.color.setHSL((j*.618)%1,.62,.55);else a.color.copy(m.userData.base)});
- let half=Math.max(132*h/w,portrait?80:99);if(grid)half=Math.max(113*h/w,[52,93,51,93,52,111][angle]);cam.top=half;cam.bottom=-half;cam.right=half*w/h;cam.left=-cam.right;cam.updateProjectionMatrix();
- r.setViewport(x,H-y-h,w,h);r.setScissor(x,H-y-h,w-1,h-1);r.setClearColor(side===0?0xd4dce1:0xe7edf0);r.clear();r.render(scene,cam);
- const e=document.createElement('em');e.style.left=x+'px';e.style.top=y+'px';e.textContent=(grid?labels[angle]+' / ':'')+['DRAFT','CAD'+(duo?' · PARTS':''),'OVERLAY'][side];stage.append(e)
- }}
-if(sheet)document.body.className='print';pose(1);ctl.update();ctl.addEventListener('change',draw);buttons.forEach((b,i)=>b.onclick=()=>{mode=i;buttons.forEach(x=>x.classList.toggle('on',x===b));draw()});$('view').onchange=()=>{pose(+$('view').value);cam.zoom=1;ctl.update();draw()};document.querySelectorAll('input').forEach(e=>e.oninput=draw);window.onresize=draw;draw();window.ready=meshes.length;window.carId=car.id;
-</script></html>
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Cyberpunk Triphibious Garage — 10台のSolidCraft CAD</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--deep:#0f0f10;--bg:#141415;--card:#19191b;--raised:#232325;--line:rgba(237,237,237,.08);--text:#ededed;--text2:#a1a1a6;--muted:#85858b;--accent:#52d6c8;
+ --ui:"Bahnschrift","Segoe UI Variable Text","Yu Gothic UI","Hiragino Sans",system-ui,sans-serif;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 14px/20px var(--ui);-webkit-text-size-adjust:100%}
+button,select,input,a{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
+#app{display:grid;grid-template-columns:240px minmax(0,1fr) 340px;grid-template-rows:56px minmax(0,1fr);height:100dvh;min-height:560px}
+.top{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:0 20px;border-bottom:1px solid var(--line);background:var(--deep)}
+.top h1{margin:0;font-size:16px;line-height:24px;font-weight:600}
+.top p{margin:0;color:var(--text2);font-size:13px}
+.top .hint{margin-left:auto;font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center}
+kbd{font:500 11px/16px var(--mono);color:var(--text2);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--card)}
+
+#fleet{overflow:auto;padding:12px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;background:var(--deep)}
+.grp{font-size:12px;line-height:16px;color:var(--muted);padding:12px 8px 4px;flex:none}
+.grp:first-child{padding-top:0}
+.card{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;text-align:left;border:1px solid transparent;background:none;border-radius:12px;padding:8px;cursor:pointer;min-height:60px}
+.card img{width:76px;height:44px;object-fit:cover;border-radius:4px;background:var(--raised);display:block}
+.card b{display:block;font:500 11px/16px var(--mono);color:var(--muted)}
+.card span{display:block;font-weight:500;font-size:13px;line-height:16px}
+.card small{color:var(--muted);font-size:12px;line-height:16px}
+.card:hover{background:var(--card)}
+.card[aria-current=true]{background:var(--raised);border-color:var(--line)}
+.card[aria-current=true] b{color:var(--accent)}
+
+#main{display:flex;flex-direction:column;min-width:0;min-height:0}
+#bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.seg{display:inline-flex;padding:2px;gap:2px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.seg button{border:0;background:none;padding:0 12px;height:36px;border-radius:8px;cursor:pointer;color:var(--text2);white-space:nowrap}
+.seg button[aria-checked=true]{background:var(--text);color:#141415;font-weight:500}
+.seg button:not([aria-checked=true]):hover{background:var(--raised);color:var(--text)}
+#bar select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:0 12px;height:40px;color:var(--text)}
+details.opt{position:relative;margin-left:auto}
+details.opt summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:0 12px;height:40px;background:var(--card);display:flex;align-items:center;gap:8px;color:var(--text2)}
+details.opt summary::-webkit-details-marker{display:none}
+details.opt[open] summary,details.opt summary:hover{color:var(--text);background:var(--raised)}
+.optpanel{position:absolute;right:0;top:48px;z-index:5;width:264px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.optpanel label{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;color:var(--text2);font-size:13px}
+.optpanel label.chk{grid-template-columns:auto 1fr;justify-content:start;color:var(--text)}
+.optpanel input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.optpanel input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted)}
+
+#stagewrap{position:relative;flex:1;min-height:0;background:linear-gradient(#383b40,#25272b)}
+#stage{position:absolute;inset:0;touch-action:none}
+canvas{display:block;width:100%;height:100%}
+.tag{position:absolute;top:12px;font:500 12px/16px var(--ui);color:var(--text);padding:4px 8px;border-radius:4px;background:rgba(15,15,16,.72);pointer-events:none}
+#wipe{position:absolute;top:0;bottom:0;width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none;display:none}
+#wipe::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:2px;background:var(--text)}
+#wipe i{position:absolute;left:4px;top:50%;margin-top:-18px;width:36px;height:36px;border-radius:50%;background:var(--text);color:#141415;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+#status{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(15,15,16,.86);padding:12px 16px;border-radius:8px;font-size:13px;display:none}
+#status.on{display:block}
+#readout{position:absolute;left:16px;bottom:12px;right:16px;display:flex;gap:8px 16px;flex-wrap:wrap;pointer-events:none;font-size:12px;color:rgba(237,237,237,.72)}
+#readout b{color:var(--text);font-weight:500}
+
+#info{overflow:auto;border-left:1px solid var(--line);background:var(--deep);padding:20px;display:flex;flex-direction:column;gap:24px}
+#info header .id{font:500 12px/16px var(--mono);color:var(--muted)}
+#info h2{margin:4px 0;font-size:24px;line-height:32px;font-weight:500}
+#info header p{margin:0;color:var(--text2);font-size:13px}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.spec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.spec small{display:block;color:var(--muted);font-size:12px;line-height:16px}
+.spec strong{display:block;margin-top:4px;font:500 20px/24px var(--mono);font-variant-numeric:tabular-nums}
+.spec.wide{grid-column:1/-1}
+.dim{position:relative;height:16px;margin-top:12px;display:grid;place-items:center;color:var(--muted)}
+.dim::before{content:"";position:absolute;left:0;right:0;top:50%;height:8px;transform:translateY(-50%);background:linear-gradient(currentColor,currentColor) 0 0/1px 100% no-repeat,linear-gradient(currentColor,currentColor) 100% 0/1px 100% no-repeat,linear-gradient(currentColor,currentColor) 0 50%/100% 1px no-repeat;opacity:.7}
+.dim span{position:relative;background:var(--card);padding:0 8px;font:12px/16px var(--mono);color:var(--text2)}
+h3{margin:0 0 12px;font-size:13px;line-height:16px;color:var(--text2);font-weight:500}
+.bar{display:grid;grid-template-columns:24px 1fr 56px;gap:12px;align-items:center;margin:8px 0;font-size:13px;color:var(--text2)}
+.bar .track{height:8px;background:var(--raised);border-radius:4px;position:relative}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;background:#c7c7cc;border-radius:4px}
+.bar .tick{position:absolute;left:90%;top:-4px;bottom:-4px;width:2px;background:var(--accent);border-radius:1px}
+.bar .v{text-align:right;font:500 13px/16px var(--mono);font-variant-numeric:tabular-nums;color:var(--text)}
+.legend{color:var(--muted);font-size:12px;line-height:16px;margin:12px 0 0}
+.legend em{font-style:normal;color:var(--accent)}
+#concept img{width:100%;height:auto;border-radius:12px;display:block;background:var(--raised)}
+#concept figcaption{color:var(--muted);font-size:12px;line-height:16px;margin-top:8px}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dl a,.links a{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:0 12px;height:40px;text-decoration:none;color:var(--text)}
+.dl a:hover,.links a:hover{background:var(--raised)}
+.dl small,.links small{color:var(--muted);font:12px var(--mono);display:flex;align-items:center}
+.links{display:grid;gap:8px}
+.note{font-size:12px;line-height:16px;color:var(--muted);margin:0}
+@media(prefers-reduced-motion:no-preference){.card,.seg button,.dl a,.links a,details.opt summary{transition:background-color .15s var(--ease),color .15s var(--ease),border-color .15s var(--ease)}}
+
+@media(max-width:980px){
+ #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;height:auto;min-height:100dvh}
+ .top{height:48px}.top p,.top .hint{display:none}
+ #main{order:1}
+ #stagewrap{height:min(62dvh,560px);flex:none}
+ #fleet{order:2;flex-direction:row;border-right:0;border-bottom:1px solid var(--line);scroll-snap-type:x proximity;padding:12px;gap:8px;align-items:stretch}
+ .grp{writing-mode:horizontal-tb;align-self:center;white-space:nowrap;padding:0 4px}
+ .card{flex:0 0 176px;scroll-snap-align:start;border-color:var(--line)}
+ #info{order:3;border-left:0}
+ details.opt{margin-left:0}
+ .optpanel{left:0;right:auto;width:min(304px,86vw)}
+ #bar{padding:8px 12px}
+}
+@media(max-width:480px){#stagewrap{height:min(46dvh,420px)}.seg{width:100%}.seg button{flex:1;padding:0 4px}}
+@media(pointer:coarse){.seg button{height:40px}#bar select,details.opt summary{height:44px}}
+</style>
+
+<div id="app">
+ <div class="top">
+  <h1>Cyberpunk Triphibious Garage</h1>
+  <p>AI生成の3D下書きを、部品別のSolidCraft CADに組み直した10台</p>
+  <span class="hint"><kbd>←</kbd> <kbd>→</kbd> 車 · <kbd>1</kbd>–<kbd>4</kbd> 表示 · <kbd>V</kbd> 視点</span>
+ </div>
+
+ <nav id="fleet" aria-label="車種"></nav>
+
+ <div id="main">
+  <div id="bar">
+   <div class="seg" id="modes" role="radiogroup" aria-label="表示モード">
+    <button role="radio" data-m="wipe">下書きとCAD</button>
+    <button role="radio" data-m="side">並べて</button>
+    <button role="radio" data-m="overlay">重ねる</button>
+    <button role="radio" data-m="cad">CADのみ</button>
+   </div>
+   <select id="view" aria-label="視点"></select>
+   <details class="opt"><summary><svg class="i" viewBox="0 0 24 24"><path d="M4 6h10"/><path d="M18 6h2"/><circle cx="16" cy="6" r="2"/><path d="M4 12h2"/><path d="M10 12h10"/><circle cx="8" cy="12" r="2"/><path d="M4 18h12"/><path d="M20 18h0"/><circle cx="18" cy="18" r="2"/></svg>表示設定</summary>
+    <div class="optpanel">
+     <label class="chk"><input id="wire" type="checkbox">ワイヤーフレーム</label>
+     <label class="chk"><input id="parts" type="checkbox">部品ごとに色分け</label>
+     <label>CADの透過<span id="alphaV" class="num">0%</span><input id="alpha" type="range" min="0" max="95" value="0"></label>
+     <label>断面(X方向)<span class="num" id="sliceV">全体</span><input id="slice" type="range" min="-101" max="101" value="101"></label>
+    </div>
+   </details>
+  </div>
+  <div id="stagewrap">
+   <div id="stage"></div>
+   <span class="tag" id="tagL" style="left:12px"></span>
+   <span class="tag" id="tagR" style="right:12px"></span>
+   <div id="wipe" role="slider" tabindex="0" aria-label="下書きとCADの境界" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50"><i><svg class="i" viewBox="0 0 24 24"><path d="m7 8-4 4 4 4"/><path d="m17 8 4 4-4 4"/></svg></i></div>
+   <div id="status" role="status" aria-live="polite"></div>
+   <div id="readout"></div>
+  </div>
+ </div>
+
+ <aside id="info" aria-live="polite"></aside>
+</div>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';
+import {GLTFLoader} from './vendor/GLTFLoader.js';
+import {OrbitControls} from './vendor/OrbitControls.js';
+
+const $=id=>document.getElementById(id);
+const stage=$('stage'),wipeEl=$('wipe'),statusEl=$('status');
+const MODES=['wipe','side','overlay','cad'];
+const VIEWS=[['FRONT','正面',[0,0,1]],['FRONT ¾','斜め前',[.83,.54,1]],['SIDE','側面',[1,0,0]],['REAR ¾','斜め後ろ',[.83,.54,-1]],['REAR','背面',[0,0,-1]],['TOP','真上',[0,1,.0001]]];
+const q=new URLSearchParams(location.search);
+const S={mode:MODES.includes(q.get('mode'))?q.get('mode'):'wipe',view:Math.min(5,Math.max(0,+q.get('view')||1)),wipe:.5};
+
+VIEWS.forEach((v,i)=>$('view').add(new Option(v[1]+'  ('+v[0]+')',i)));$('view').value=S.view;
+
+const r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+r.localClippingEnabled=true;r.autoClear=false;r.setPixelRatio(Math.min(devicePixelRatio||1,2));
+stage.append(r.domElement);
+const cam=new T.OrthographicCamera(-1,1,1,-1,.1,2000),ctl=new OrbitControls(cam,r.domElement),scene=new T.Scene(),clip=new T.Plane(new T.Vector3(-1,0,0),101);
+ctl.enablePan=false;ctl.minZoom=.5;ctl.maxZoom=8;ctl.enableDamping=false;
+scene.add(new T.HemisphereLight(0xffffff,0xb4c3d9,1.28));
+for(const [x,y,z,i] of [[3,6,4,1.4],[-4,2,-4,1.1],[0,-3,1,.5]]){const l=new T.DirectionalLight(0xffffff,i);l.position.set(x,y,z);scene.add(l)}
+
+const fleet=await (await fetch('cars/manifest.json')).json();
+const loader=new GLTFLoader();
+const cache=new Map();let cur=null,token=0;
+
+/* ---------- fleet list ---------- */
+const GROUPS={tri:'陸海空の車 10台',rally:'ラリーカー 10台'};let lastG='';
+fleet.forEach((c,i)=>{
+ if(c.group!==lastG){lastG=c.group;const h=document.createElement('div');h.className='grp';h.textContent=GROUPS[c.group];$('fleet').append(h)}
+ const b=document.createElement('button');b.className='card';b.type='button';
+ b.innerHTML=`<img src="${c.img.replace('.jpg','_s.jpg')}" alt="" width="76" height="44" decoding="async"><div><b>${String(c.no).padStart(2,'0')}</b><span>${c.name}</span><small>${c.valid_solids}部品</small></div>`;
+ b.onclick=()=>select(i);b.dataset.i=i;$('fleet').append(b);
+ b.querySelector('img').onerror=function(){const n=+this.dataset.r||0;if(n<4){this.dataset.r=n+1;setTimeout(()=>{this.src=this.src.split('?')[0]+'?r='+Date.now()},600*(n+1))}}
+});
+
+/* ---------- loading ---------- */
+function load(url,onp){return new Promise((res,rej)=>loader.load(url,res,e=>onp&&e.lengthComputable&&onp(e.loaded/e.total),rej))}
+async function ensure(i,show){
+ const c=fleet[i];if(cache.has(i))return cache.get(i);
+ let p=[0,0];const upd=()=>{if(show)statusEl.textContent=`${c.name} を読み込み中… ${Math.round((p[0]+p[1])*50)}%`};
+ const [dg,cg]=await Promise.all([load(c.path+'/draft.glb',v=>{p[0]=v;upd()}),load(c.path+'/model.glb',v=>{p[1]=v;upd()})]);
+ const d=dg.scene,m=cg.scene;d.scale.multiplyScalar(100);d.updateMatrixWorld(true);m.updateMatrixWorld(true);
+ // GLBの単位が車ごとに違う(1台目0.1/他1.0)ため、CADの全長を下書きに合わせる
+ const zs=o=>{const b=new T.Box3().setFromObject(o);return b.max.z-b.min.z};m.scale.multiplyScalar(zs(d)/zs(m));
+ const meshes=[];m.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.userData.base=o.material.color.clone();o.material.side=T.DoubleSide;meshes.push(o)}});
+ d.traverse(o=>{if(o.isMesh)o.material.clippingPlanes=[clip]});
+ const e={d,m,meshes};cache.set(i,e);return e
+}
+
+/* ---------- select ---------- */
+async function select(i,push=true){
+ const t=++token,c=fleet[i];
+ document.querySelectorAll('.card').forEach(b=>b.setAttribute('aria-current',b.dataset.i==i));
+ 
+ statusEl.classList.add('on');statusEl.textContent=`${c.name} を読み込み中…`;
+ let e;try{e=await ensure(i,true)}catch(err){statusEl.textContent='読み込みに失敗しました。再読み込みしてください。';return}
+ if(t!==token)return;
+ if(cur){scene.remove(cur.d,cur.m)}
+ cur={i,...e};scene.add(e.d,e.m);statusEl.classList.remove('on');
+ renderInfo(c);
+ const u=new URL(location);u.searchParams.set('car',c.id);u.searchParams.set('mode',S.mode);u.searchParams.set('view',S.view);history[push?'replaceState':'replaceState'](null,'',u);
+ document.title=`${c.id} ${c.name} — Cyberpunk Triphibious Garage`;
+ document.querySelector('.card[aria-current=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+ draw();window.ready=e.meshes.length;window.carId=c.id;
+ const nx=(i+1)%fleet.length;(self.requestIdleCallback||setTimeout)(()=>ensure(nx,false).catch(()=>{}))
+}
+
+function mb(n){return (n/1048576).toFixed(n>1048576*9.95?0:1)+' MB'}
+function renderInfo(c){
+ const dim=c.dimensions_xyz_mm.map(n=>n.toFixed(1)).join(' × ');
+ const bar=(k,l)=>`<div class="bar"><span>${l}</span><div class="track"><div class="fill" style="width:${(c.iou[k]*100).toFixed(1)}%"></div><div class="tick"></div></div><span class="v">${(c.iou[k]*100).toFixed(1)}%</span></div>`;
+ const f=c.sizes;
+ $('info').innerHTML=`
+ <header><div class="id">${GROUPS[c.group].replace(/ 10台/,'')} ${c.no} / 10</div><h2>${c.name}</h2><p>${c.full.replace(/^[^(]*\(|\)$/g,'')}</p></header>
+ <div class="specs"><div class="spec"><small>CAD部品数</small><strong>${c.valid_solids}</strong></div><div class="spec"><small>無効ソリッド</small><strong>0</strong></div><div class="spec wide"><small>外形寸法 X × Y × Z (mm)</small><strong>${dim}</strong><div class="dim"><span>全長 ${c.dimensions_xyz_mm[2].toFixed(1)} mm</span></div></div></div>
+ <section><h3>下書きとの輪郭一致 (IoU)</h3>${bar('top','上')}${bar('side','側')}${bar('front','前')}<p class="legend"><em>青い目盛り</em>は 90%。投影した輪郭の重なりで、内部構造や製造適性の評価ではありません。</p></section>
+ <figure id="concept" style="margin:0"><img src="${c.img}" alt="${c.name}のコンセプト画像" width="900" height="450" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r='+Date.now()}"><figcaption>元のコンセプト画像(AI生成)</figcaption></figure>
+ <section><h3>ダウンロード</h3><div class="dl">
+  <a href="${c.path}/model.step" download><span>STEP</span><small>${mb(f['model.step'])}</small></a>
+  <a href="${c.path}/model.stl" download><span>STL</span><small>${mb(f['model.stl'])}</small></a>
+  <a href="${c.path}/model.glb" download><span>GLB</span><small>${mb(f['model.glb'])}</small></a>
+  <a href="${c.path}/model.sc" download><span>SolidCraft</span><small>${mb(f['model.sc'])}</small></a></div></section>
+ <section class="links"><a href="${c.path}/compare_draft_vs_cad.png" target="_blank" rel="noopener"><span>下書きとCADの比較画像</span><small><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></small></a><a href="${c.path}/checks.json" target="_blank" rel="noopener"><span>検証結果 (checks.json)</span><small><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></small></a></section>
+ <p class="note">部品間の干渉は未検証です。バンパー・フェンダー・タイヤ溝は下書きより角張って簡略化しています。</p>`;
+}
+
+/* ---------- drawing ---------- */
+function pose(){cam.position.set(...VIEWS[S.view][2]).normalize().multiplyScalar(420);cam.lookAt(0,0,0)}
+function style(e,side){
+ const a=+$('alpha').value/100,wire=$('wire').checked,parts=$('parts').checked;
+ e.meshes.forEach((m,j)=>{const x=m.material,ov=side===2;
+  x.opacity=ov?.48*(1-a):1-a;x.transparent=x.opacity<1;x.depthWrite=!x.transparent;x.clippingPlanes=[clip];x.wireframe=wire;
+  if(ov)x.color.set(0x00e6df);else if(parts)x.color.setHSL((j*.618)%1,.62,.55);else x.color.copy(m.userData.base)})
+}
+function draw(){
+ if(!cur)return;
+ const W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return;
+ r.setSize(W,H,false);r.setScissorTest(true);r.setScissor(0,0,W,H);r.setViewport(0,0,W,H);r.setClearColor(0,0);r.clear();
+ clip.constant=+$('slice').value;
+ const portrait=W<650,stack=W<H*1.7,m=S.mode;let cells=[];
+ if(m==='wipe'){const sx=Math.round(W*S.wipe);cells=[{vx:0,vy:0,vw:W,vh:H,sx:0,sw:sx,side:0},{vx:0,vy:0,vw:W,vh:H,sx:sx,sw:W-sx,side:1}]}
+ else if(m==='side'){cells=stack?[{vx:0,vy:0,vw:W,vh:H/2,sx:0,sw:W,side:0},{vx:0,vy:H/2,vw:W,vh:H/2,sx:0,sw:W,side:1}]:[{vx:0,vy:0,vw:W/2,vh:H,sx:0,sw:W/2-1,side:0},{vx:W/2,vy:0,vw:W/2,vh:H,sx:W/2,sw:W/2,side:1}]}
+ else cells=[{vx:0,vy:0,vw:W,vh:H,sx:0,sw:W,side:m==='overlay'?2:1}];
+ for(const c of cells){
+  cur.d.visible=c.side!==1;cur.m.visible=c.side!==0;style(cur,c.side);
+  const half=Math.max(132*c.vh/c.vw,portrait?80:99);cam.top=half;cam.bottom=-half;cam.right=half*c.vw/c.vh;cam.left=-cam.right;cam.updateProjectionMatrix();
+  r.setViewport(c.vx,H-c.vy-c.vh,c.vw,c.vh);r.setScissor(c.sx,H-c.vy-c.vh,c.sw,c.vh);r.render(scene,cam)
+ }
+ cur.d.visible=cur.m.visible=true;
+ // labels, handle
+ const L=$('tagL'),R=$('tagR');
+ const names={wipe:['下書き','CAD'],side:['下書き','CAD'],overlay:['下書き + CAD(水色)',''],cad:['','CAD']};
+ [L.textContent,R.textContent]=names[m];L.style.display=names[m][0]?'':'none';R.style.display=names[m][1]?'':'none';
+ if(m==='side'&&stack){R.style.top=(H/2+12)+'px';R.style.right='auto';R.style.left='12px'}else{R.style.top='12px';R.style.left='auto';R.style.right='12px'}
+ wipeEl.style.display=m==='wipe'?'block':'none';wipeEl.style.left=(W*S.wipe)+'px';
+ $('wipe').setAttribute('aria-valuenow',Math.round(S.wipe*100));
+ $('readout').innerHTML=`<span><b>${VIEWS[S.view][1]}</b> · ドラッグで回転 / ホイール・ピンチで拡大</span>`
+}
+
+/* ---------- controls ---------- */
+function setMode(m){S.mode=m;document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-checked',b.dataset.m===m));sync();draw()}
+function setView(v){S.view=v;$('view').value=v;pose();cam.zoom=1;ctl.update();sync();draw()}
+function sync(){const u=new URL(location);u.searchParams.set('mode',S.mode);u.searchParams.set('view',S.view);history.replaceState(null,'',u)}
+document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+$('view').onchange=()=>setView(+$('view').value);
+for(const id of ['alpha','slice','wire','parts'])$(id).oninput=()=>{$('alphaV').textContent=$('alpha').value+'%';$('sliceV').textContent=+$('slice').value>=101?'全体':$('slice').value;draw()};
+ctl.addEventListener('change',draw);
+new ResizeObserver(draw).observe(stage);
+
+// wipe handle
+let drag=false;
+const setWipe=x=>{const b=stage.getBoundingClientRect();S.wipe=Math.min(.95,Math.max(.05,(x-b.left)/b.width));draw()};
+wipeEl.addEventListener('pointerdown',e=>{drag=true;wipeEl.setPointerCapture(e.pointerId);e.preventDefault()});
+wipeEl.addEventListener('pointermove',e=>{if(drag)setWipe(e.clientX)});
+wipeEl.addEventListener('pointerup',()=>drag=false);wipeEl.addEventListener('pointercancel',()=>drag=false);
+wipeEl.addEventListener('keydown',e=>{const d={ArrowLeft:-.03,ArrowRight:.03}[e.key];if(d){S.wipe=Math.min(.95,Math.max(.05,S.wipe+d));draw();e.preventDefault();e.stopPropagation()}});
+
+// keyboard
+addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target.tagName;if(t==='INPUT'||t==='SELECT'||t==='SUMMARY'||e.target===wipeEl)return;
+ if(e.key==='ArrowRight')select((cur.i+1)%fleet.length);
+ else if(e.key==='ArrowLeft')select((cur.i+fleet.length-1)%fleet.length);
+ else if(e.key>='1'&&e.key<='4')setMode(MODES[+e.key-1]);
+ else if(e.key==='v'||e.key==='V')setView((S.view+1)%6)
+});
+document.addEventListener('click',e=>{const d=document.querySelector('details.opt');if(d.open&&!d.contains(e.target))d.open=false});
+
+setMode(S.mode);pose();ctl.update();
+const start=Math.max(0,fleet.findIndex(c=>c.id===q.get('car')));
+await select(start,false);
+</script>

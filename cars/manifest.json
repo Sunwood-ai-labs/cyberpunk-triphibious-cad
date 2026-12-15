@@ -1,582 +1,722 @@
 [
-  {
-    "id": "01",
-    "name": "KAIRO-01",
-    "valid_solids": 88,
-    "dimensions_xyz_mm": [
-      98.0,
-      58.655,
-      189.5
-    ],
-    "iou": {
-      "top": 0.9649778962631036,
-      "side": 0.9546419258989752,
-      "front": 0.9283824617274973
-    },
-    "path": "cars/01_kairo01",
-    "files": {
-      "model.sc": {
-        "path": "cars/01_kairo01/model.sc",
-        "sha256": "9528e42b7297ebfc0db83581b95c4c57d3e1db155b89bf77bd4c2dc4d8f85164"
-      },
-      "model.json": {
-        "path": "cars/01_kairo01/model.json",
-        "sha256": "28a264e0786a15ae25dc8ffa5cc8ab08fdf20c675cb3991b4067bfd9c6f54f3d"
-      },
-      "model.step": {
-        "path": "cars/01_kairo01/model.step",
-        "sha256": "da5780c53ad8c752ef93f29fb30a43a3aea9f7e37f866d5122ff72c13919580f"
-      },
-      "model.stl": {
-        "path": "cars/01_kairo01/model.stl",
-        "sha256": "d2306edf5815c1d10c5b80067e941b368eef7a4fe75f143ce200dd39f2e780f0"
-      },
-      "model.glb": {
-        "path": "cars/01_kairo01/model.glb",
-        "sha256": "38da4e491eef1e3a78ea56f9360f16ecbb90bf928e1f78a0c8afd9fdf27da62f"
-      },
-      "parts.json": {
-        "path": "cars/01_kairo01/parts.json",
-        "sha256": "70f41a8f9c0eeba1a710b9e5d564ee14119fe1d163720d42ae1840e933fe3a7c"
-      },
-      "checks.json": {
-        "path": "cars/01_kairo01/checks.json",
-        "sha256": "84197d5b71510ff6a796f9dc5d9e74f74f18966be5a269066f5f5f773afe5da6"
-      },
-      "measurements.json": {
-        "path": "cars/01_kairo01/measurements.json",
-        "sha256": "0400fc2088b2a5d81ff6790dfbec6c1f9e113ebab00093c74045dbd4e6f59790"
-      },
-      "compare_draft_vs_cad.png": {
-        "path": "cars/01_kairo01/compare_draft_vs_cad.png",
-        "sha256": "c7dc6914d82296801b06d5ca9633db291b668c3c7fc1d478c253fd067b54cfa6"
-      },
-      "cad_parts_and_overlay.png": {
-        "path": "cars/01_kairo01/cad_parts_and_overlay.png",
-        "sha256": "3df94245bd41ce22be6427290352a5f57646c59fec6ed9ec78ee8beddc927a8b"
-      }
-    }
+ {
+  "id": "01",
+  "no": 1,
+  "group": "tri",
+  "name": "KAIRO-01",
+  "full": "KAIRO-01 (Neo-Tokyo VTOL Amphibious Cyber Coupe)",
+  "valid_solids": 88,
+  "dimensions_xyz_mm": [
+   98.0,
+   58.655399897356475,
+   189.5
+  ],
+  "iou": {
+   "top": 0.9649778962631036,
+   "side": 0.9546419258989752,
+   "front": 0.9283824617274973
   },
-  {
-    "id": "02",
-    "name": "MANTA-RAY X",
-    "valid_solids": 138,
-    "dimensions_xyz_mm": [
-      199.0,
-      70.0,
-      177.122
-    ],
-    "iou": {
-      "top": 0.9413456942929621,
-      "side": 0.9279421730291394,
-      "front": 0.9222380604712073
-    },
-    "path": "cars/02_manta",
-    "files": {
-      "model.sc": {
-        "path": "cars/02_manta/model.sc",
-        "sha256": "4aca30ddf1a257c7f8dd46dcf075e551f01136c47e93b1510445397f6f3f5d5a"
-      },
-      "model.json": {
-        "path": "cars/02_manta/model.json",
-        "sha256": "4a5702dceb5e08d6d3266915ee6c90125d2344a5e5bf5aa446612f50e6981bfe"
-      },
-      "model.step": {
-        "path": "cars/02_manta/model.step",
-        "sha256": "990207811b0a7b6e0cdce0c4f10a64b5a7bbfefcb56c8b5c9e966da608a22ded"
-      },
-      "model.stl": {
-        "path": "cars/02_manta/model.stl",
-        "sha256": "3200a7a2e722007ed033226e5ff072f021d360d73e53cdc4b744dec88678cad2"
-      },
-      "model.glb": {
-        "path": "cars/02_manta/model.glb",
-        "sha256": "16e3798eb624abfae640f7978a56fd8e6a942db4a7a7f59f628a5b467f5d027f"
-      },
-      "parts.json": {
-        "path": "cars/02_manta/parts.json",
-        "sha256": "2969f00fadd0b9c72699e5a3f6a484ca8e7e021f60e0d3d3bee7b6559f2e960f"
-      },
-      "checks.json": {
-        "path": "cars/02_manta/checks.json",
-        "sha256": "f284ed2b4e7654e040d48f1aabf3ed3e604f7683c9e8fc7b05943b436ddd92f1"
-      },
-      "measurements.json": {
-        "path": "cars/02_manta/measurements.json",
-        "sha256": "943cee2cd337322b2354e39f2ed232b04bc0c2c156a48e04d0fd7eb478ea12a0"
-      },
-      "compare_draft_vs_cad.png": {
-        "path": "cars/02_manta/compare_draft_vs_cad.png",
-        "sha256": "107ef0fc8a4dd5ab9a33eb9015f5deebadc917c0760a53af848316f74f6c52a7"
-      },
-      "cad_parts_and_overlay.png": {
-        "path": "cars/02_manta/cad_parts_and_overlay.png",
-        "sha256": "15428a0379751b21de9aebaa97086605b777c574332dc3b1d31a444619008680"
-      }
-    }
+  "path": "cars/01_kairo01",
+  "img": "img/01.jpg",
+  "sizes": {
+   "model.step": 929497,
+   "model.stl": 2666684,
+   "model.glb": 962184,
+   "model.sc": 227561
   },
-  {
-    "id": "03",
-    "name": "KABUTO",
-    "valid_solids": 250,
-    "dimensions_xyz_mm": [
-      148.998,
-      100.598,
-      189.5
-    ],
-    "iou": {
-      "top": 0.9053498600559776,
-      "side": 0.9130584459033563,
-      "front": 0.8888072447074711
-    },
-    "path": "cars/03_kabuto",
-    "files": {
-      "model.sc": {
-        "path": "cars/03_kabuto/model.sc",
-        "sha256": "484c5ec9acf6e65999c19e8e06d8bc64b1349287ee8d99a31010959a69c202c2"
-      },
-      "model.json": {
-        "path": "cars/03_kabuto/model.json",
-        "sha256": "39d9bf4a19dc38a2203c3fef626623df49af047ec2df5aabe1c5088312995ede"
-      },
-      "model.step": {
-        "path": "cars/03_kabuto/model.step",
-        "sha256": "4686a2c3416ba4b962d33ff7706c6a3a664169932848713d9732568634b849cf"
-      },
-      "model.stl": {
-        "path": "cars/03_kabuto/model.stl",
-        "sha256": "0a5b14508275479a1483140cc1098de856eee68d0ae7cb2378987e7321960177"
-      },
-      "model.glb": {
-        "path": "cars/03_kabuto/model.glb",
-        "sha256": "db225b5943fa6b91aea0815958cd30ae256714bc13b74749ddeb25892285c753"
-      },
-      "parts.json": {
-        "path": "cars/03_kabuto/parts.json",
-        "sha256": "2b75a88a963a2273ba7ac9f06dfd4b706387fd7a2505f92307d774f7a8f987fe"
-      },
-      "checks.json": {
-        "path": "cars/03_kabuto/checks.json",
-        "sha256": "48aefcd14ccc025682800b32cbae3ee7cf5dd1f27bfb97b7d33606f03549d0e1"
-      },
-      "measurements.json": {
-        "path": "cars/03_kabuto/measurements.json",
-        "sha256": "3f2b14d71e3fbc59989d0dccc48852426683eff6a1fc7f0b277f299f5a7d5324"
-      },
-      "compare_draft_vs_cad.png": {
-        "path": "cars/03_kabuto/compare_draft_vs_cad.png",
-        "sha256": "69564b6c62c3cf1baae97a1770627d3cd21704f986b64b5aa7252f6f129d36ae"
-      },
-      "cad_parts_and_overlay.png": {
-        "path": "cars/03_kabuto/cad_parts_and_overlay.png",
-        "sha256": "5e2ae62379dcfc3891c0a3ad1b91068034552aca10f490aae44ac3f82c7255d3"
-      }
-    }
-  },
-  {
-    "id": "04",
-    "name": "SUZUME",
-    "valid_solids": 127,
-    "dimensions_xyz_mm": [
-      128.0,
-      129.0,
-      190.0
-    ],
-    "iou": {
-      "top": 0.951199653825569,
-      "side": 0.9555905160234832,
-      "front": 0.9329111790624323
-    },
-    "path": "cars/04_suzume",
-    "files": {
-      "model.sc": {
-        "path": "cars/04_suzume/model.sc",
-        "sha256": "70ebd7c2561ed77f166f1176516dab5274c39683cd8d352b7ba3854fcfcb179b"
-      },
-      "model.json": {
-        "path": "cars/04_suzume/model.json",
-        "sha256": "5aff97af73a18eba53e53f06985f4d84b193e0cea2f2bad66f7e29d6c417b3cb"
-      },
-      "model.step": {
-        "path": "cars/04_suzume/model.step",
-        "sha256": "d10d32bc619bfb1ab4da286ce178bdcd86cd1903fcbb14a642e842f60773ef86"
-      },
-      "model.stl": {
-        "path": "cars/04_suzume/model.stl",
-        "sha256": "53b182601ded961287b8e97c13d33a6ce2238cc9afda329f87de5afc56704ac1"
-      },
-      "model.glb": {
-        "path": "cars/04_suzume/model.glb",
-        "sha256": "d6bcd59609dea15f129c9dc12c9884a968bea7c2dd234009ca8768204e5b0c60"
-      },
-      "parts.json": {
-        "path": "cars/04_suzume/parts.json",
-        "sha256": "9c39cd088037fc1c81edb3f886ee83c4dbb33e9c351e5590b66936a460fc1934"
-      },
-      "checks.json": {
-        "path": "cars/04_suzume/checks.json",
-        "sha256": "55673a28aaa1152c646f3fc3f0dec0b466f24031702fb5534efcf8156549a11d"
-      },
-      "measurements.json": {
-        "path": "cars/04_suzume/measurements.json",
-        "sha256": "7d3065997da307455eee1c910624ba64997765b28bcb27d24bf484cf02d3630f"
-      },
-      "compare_draft_vs_cad.png": {
-        "path": "cars/04_suzume/compare_draft_vs_cad.png",
-        "sha256": "f632bd24e7e270ac15d1be6820e0673434347f796abf5eb37cdb25045cc42ce2"
-      },
-      "cad_parts_and_overlay.png": {
-        "path": "cars/04_suzume/cad_parts_and_overlay.png",
-        "sha256": "f37fbb596d625a190513f36c03c5885b5177ae01415250969ef771ff8b9032c1"
-      }
-    }
-  },
-  {
-    "id": "05",
-    "name": "ORCA",
-    "valid_solids": 121,
-    "dimensions_xyz_mm": [
-      103.0,
-      85.0,
-      198.0
-    ],
-    "iou": {
-      "top": 0.9460227839514793,
-      "side": 0.9195170808294083,
-      "front": 0.8993891710952514
-    },
-    "path": "cars/05_orca",
-    "files": {
-      "model.sc": {
-        "path": "cars/05_orca/model.sc",
-        "sha256": "c2dc33458187a5c6b3c9e87acecd1fbcf30f730d3a54a410a96967359798243e"
-      },
-      "model.json": {
-        "path": "cars/05_orca/model.json",
-        "sha256": "3e0ce3833722539823775b5f289a7b248401665b523d205cb45b819ae29d93ab"
-      },
-      "model.step": {
-        "path": "cars/05_orca/model.step",
-        "sha256": "0aac7639267fde0d1b4255487761e889de7611d6536b0f8873c8eafbbe598077"
-      },
-      "model.stl": {
-        "path": "cars/05_orca/model.stl",
-        "sha256": "2ca60eeda4513d094e8686dde069318aa5da296a6c316c1941ef04663773a687"
-      },
-      "model.glb": {
-        "path": "cars/05_orca/model.glb",
-        "sha256": "7ecfe1e350c5fab41cd9f593132952cad556fb0e323fa7cc02b583a04f6c5f7b"
-      },
-      "parts.json": {
-        "path": "cars/05_orca/parts.json",
-        "sha256": "a12c82027b3ef0be503083bad4772bbf1cfbe187932f06dc6dc73ae31335c311"
-      },
-      "checks.json": {
-        "path": "cars/05_orca/checks.json",
-        "sha256": "60d4dd1f95e8e769e3615c651b157bbc9a2fba09a87b5b5a7299d62e6fbd5c7d"
-      },
-      "measurements.json": {
-        "path": "cars/05_orca/measurements.json",
-        "sha256": "01596c63a49cae88d941db4ad36fec248391d2ae6b0723e9a29b664856432f7e"
-      },
-      "compare_draft_vs_cad.png": {
-        "path": "cars/05_orca/compare_draft_vs_cad.png",
-        "sha256": "d8b15f039cc68deb0041366f5ef4e45679a95415449b53aba6f24efa6f07796f"
-      },
-      "cad_parts_and_overlay.png": {
-        "path": "cars/05_orca/cad_parts_and_overlay.png",
-        "sha256": "1b6eac46bf49b4426f28a7464df80942b6d5b02840a4aaac1fccb8feae36a096"
-      }
-    }
-  },
-  {
-    "id": "06",
-    "name": "RAIJU",
-    "valid_solids": 111,
-    "dimensions_xyz_mm": [
-      150.0,
-      96.5,
-      200.0
-    ],
-    "iou": {
-      "top": 0.8812513235284072,
-      "side": 0.9072412383677272,
-      "front": 0.8929065064928416
-    },
-    "path": "cars/06_raiju",
-    "files": {
-      "model.sc": {
-        "path": "cars/06_raiju/model.sc",
-        "sha256": "483305fbdb517ab3bff85a53d7f6519ee9201c65133b9fd461d2036f783351ca"
-      },
-      "model.json": {
-        "path": "cars/06_raiju/model.json",
-        "sha256": "d186a899324332e0e23b044d3118953fc8c1c15029dddb547f59706929952148"
-      },
-      "model.step": {
-        "path": "cars/06_raiju/model.step",
-        "sha256": "47a3aa247d62b59e115ded3da7486852672c37cf1c40c7607629473630cc117d"
-      },
-      "model.stl": {
-        "path": "cars/06_raiju/model.stl",
-        "sha256": "09d2624d774170be4a0e28ac8779c05ebee1a6f34524d3af09e5747be6501635"
-      },
-      "model.glb": {
-        "path": "cars/06_raiju/model.glb",
-        "sha256": "3dbfc66ba6bc28af28781349b1554aa9d9a414859825927f4f2432ae67a5a77a"
-      },
-      "parts.json": {
-        "path": "cars/06_raiju/parts.json",
-        "sha256": "ce5c89a5a8254f69e6feb834195de7eb63be2dd2caea514aa78dde7d38dda43a"
-      },
-      "checks.json": {
-        "path": "cars/06_raiju/checks.json",
-        "sha256": "b2c728044a353457dcfe51eb7d011fd42df001c6c55e796544695393ceca7d86"
-      },
-      "measurements.json": {
-        "path": "cars/06_raiju/measurements.json",
-        "sha256": "22871447b6524bd22896fece334ebd23ad9465bfb17ff7e32fd3a6e13b5d7f5a"
-      },
-      "compare_draft_vs_cad.png": {
-        "path": "cars/06_raiju/compare_draft_vs_cad.png",
-        "sha256": "c92676df39ddbc91a02f0d8722148c610bfe1edb16d446b189e1f79d37863367"
-      },
-      "cad_parts_and_overlay.png": {
-        "path": "cars/06_raiju/cad_parts_and_overlay.png",
-        "sha256": "aeb09fd090c83a46d67f7e3881e2545b7657a402a3f016dfc9152efb5711b671"
-      }
-    }
-  },
-  {
-    "id": "07",
-    "name": "YAMATO",
-    "valid_solids": 137,
-    "dimensions_xyz_mm": [
-      130.76,
-      102.515,
-      198.0
-    ],
-    "iou": {
-      "top": 0.9512850460220156,
-      "side": 0.9527816980466369,
-      "front": 0.8571141882400161
-    },
-    "path": "cars/07_yamato",
-    "files": {
-      "model.sc": {
-        "path": "cars/07_yamato/model.sc",
-        "sha256": "f5741b960a5878c0b0bab88c53d4eccdcda19a1dd00928ef5cd9d3199b0dc635"
-      },
-      "model.json": {
-        "path": "cars/07_yamato/model.json",
-        "sha256": "47f55bb715e88fd522b0e6ccdf4c01a90a37f51a404905e1bf4c316a0077dbbb"
-      },
-      "model.step": {
-        "path": "cars/07_yamato/model.step",
-        "sha256": "0aa1c215fd45a7ce64ca1bb429b6a27d9e7e3e4661dace1c6359676c07afb1f4"
-      },
-      "model.stl": {
-        "path": "cars/07_yamato/model.stl",
-        "sha256": "cab6262b4fc0d1db4206d639383d73db19f1708782505b20b1d98a6c715fd431"
-      },
-      "model.glb": {
-        "path": "cars/07_yamato/model.glb",
-        "sha256": "a6afff22a4915dbf07d003b1c0a80cf19f1e70842ce338b81a1a8007fe52d1c6"
-      },
-      "parts.json": {
-        "path": "cars/07_yamato/parts.json",
-        "sha256": "223b676f20f578857ddaea9d274734f129d8b662ae08ef79a70f1539d1e9ac26"
-      },
-      "checks.json": {
-        "path": "cars/07_yamato/checks.json",
-        "sha256": "ce9030744378f6a4da196f2c6100c4b6945bb8303ad8b5fef0402829f2ab341b"
-      },
-      "measurements.json": {
-        "path": "cars/07_yamato/measurements.json",
-        "sha256": "2a4e8b8861dc52bec3480a95ef26ae80169b8cb3422fecfc9bf53e154e081526"
-      },
-      "compare_draft_vs_cad.png": {
-        "path": "cars/07_yamato/compare_draft_vs_cad.png",
-        "sha256": "3c5a5fe45ea20a1ce7e59790b3fba1d697cf64f220127dc26f6f8fc9b8c3d15d"
-      },
-      "cad_parts_and_overlay.png": {
-        "path": "cars/07_yamato/cad_parts_and_overlay.png",
-        "sha256": "bf3b3e5c1b46e6b09b3934d366eacf8e02885691c2e9eb3e3bba926f506f8593"
-      }
-    }
-  },
-  {
-    "id": "08",
-    "name": "DRAGONFLY",
-    "valid_solids": 111,
-    "dimensions_xyz_mm": [
-      126.05,
-      87.937,
-      198.0
-    ],
-    "iou": {
-      "top": 0.9129846550497299,
-      "side": 0.9461194147056514,
-      "front": 0.8785772233675953
-    },
-    "path": "cars/08_dragonfly",
-    "files": {
-      "model.sc": {
-        "path": "cars/08_dragonfly/model.sc",
-        "sha256": "2ab423b121523a6b7739d3084d9ffd063e5b2dea683f1d87161e5ac226ee8ff9"
-      },
-      "model.json": {
-        "path": "cars/08_dragonfly/model.json",
-        "sha256": "1f3779c7b2f1c1986ad43f56269136ef8763221a90670126f50b9a92d3da1647"
-      },
-      "model.step": {
-        "path": "cars/08_dragonfly/model.step",
-        "sha256": "5d35df87719a111d64d5035fb96b78fb5ccbfc84600e4b37b9da5d17f5e6e5a0"
-      },
-      "model.stl": {
-        "path": "cars/08_dragonfly/model.stl",
-        "sha256": "eef277017827fa0a00f542c85d464992b7735a1a69f600a2d88a4bd88bb10ab1"
-      },
-      "model.glb": {
-        "path": "cars/08_dragonfly/model.glb",
-        "sha256": "8316bcb2bde9c8a955f27a9202ed12cc40aead0ce80889e4be18d9476780b32e"
-      },
-      "parts.json": {
-        "path": "cars/08_dragonfly/parts.json",
-        "sha256": "b67a2b7635a202bb3b1c08218fbf9a8212b170cf98ca12fc40d476e54afebfb1"
-      },
-      "checks.json": {
-        "path": "cars/08_dragonfly/checks.json",
-        "sha256": "a0869eb85533256b562727267c1017a0a1f82d42c87c0279031c0511fd6a805d"
-      },
-      "measurements.json": {
-        "path": "cars/08_dragonfly/measurements.json",
-        "sha256": "7201c88e4370b95409be930a051c9cba8232fb88bec9b31ae84499ecce9e56c4"
-      },
-      "compare_draft_vs_cad.png": {
-        "path": "cars/08_dragonfly/compare_draft_vs_cad.png",
-        "sha256": "8fd37aadae3a3ba0deb29af8950bcc9849f10c9830c9e98b0f04ed606182999b"
-      },
-      "cad_parts_and_overlay.png": {
-        "path": "cars/08_dragonfly/cad_parts_and_overlay.png",
-        "sha256": "27d8e2242b87e84e25d3ae5a43c8830476dceab8286f02a416122059bc3b0f5f"
-      }
-    }
-  },
-  {
-    "id": "09",
-    "name": "SHARK JET99",
-    "valid_solids": 104,
-    "dimensions_xyz_mm": [
-      152.6,
-      62.957,
-      197.9
-    ],
-    "iou": {
-      "top": 0.9576606690594488,
-      "side": 0.9445169211879365,
-      "front": 0.894869680385836
-    },
-    "path": "cars/09_shark_jet99",
-    "files": {
-      "model.sc": {
-        "path": "cars/09_shark_jet99/model.sc",
-        "sha256": "fbe15c8cef0afafbf159df82d2599d83315337f22472d246b6a4b8473e608fb1"
-      },
-      "model.json": {
-        "path": "cars/09_shark_jet99/model.json",
-        "sha256": "96228fc97e5931634555f544b2b82ea60ddfb7ff56df7eb09a4bf4d76e5708a1"
-      },
-      "model.step": {
-        "path": "cars/09_shark_jet99/model.step",
-        "sha256": "129d9968fbaa491a59d7173da2747b7287e302aa83ebdc8258f927546b5a8b14"
-      },
-      "model.stl": {
-        "path": "cars/09_shark_jet99/model.stl",
-        "sha256": "7d45b456b2ba04db1e80dfe55bc3bc224ad48c720981611d8210b83e70fc02fa"
-      },
-      "model.glb": {
-        "path": "cars/09_shark_jet99/model.glb",
-        "sha256": "52202b9a63e8cd395bf8535ce50cfdcba8478d265ead60fec995a6c9fac57914"
-      },
-      "parts.json": {
-        "path": "cars/09_shark_jet99/parts.json",
-        "sha256": "f3fe28e42661214984e8d2f93b5590a9ee25611f65211bd5a31f5c5096f2170e"
-      },
-      "checks.json": {
-        "path": "cars/09_shark_jet99/checks.json",
-        "sha256": "7287ab68c194e3720711fe7bdf6945b507c4fe4af3490b479b431689ba330429"
-      },
-      "measurements.json": {
-        "path": "cars/09_shark_jet99/measurements.json",
-        "sha256": "77bcd0f8ebb593ef99f3ea6fe6c9f22cad172d28b7aa8e98a16189a72e9f2a72"
-      },
-      "compare_draft_vs_cad.png": {
-        "path": "cars/09_shark_jet99/compare_draft_vs_cad.png",
-        "sha256": "11e1bbf4b0351bce3a39fa0d7cda183d9e8051e422ec1a8d7aff02097de6f96b"
-      },
-      "cad_parts_and_overlay.png": {
-        "path": "cars/09_shark_jet99/cad_parts_and_overlay.png",
-        "sha256": "b7c2f8e32530e961375847048e4f5c69f3ff1cbc2f66fd050725605e6a61a88d"
-      }
-    }
-  },
-  {
-    "id": "10",
-    "name": "AEGIS NOMAD",
-    "valid_solids": 121,
-    "dimensions_xyz_mm": [
-      123.44,
-      105.196,
-      198.0
-    ],
-    "iou": {
-      "top": 0.9037694104997622,
-      "side": 0.9184511516696454,
-      "front": 0.8859254933519446
-    },
-    "path": "cars/10_aegis_nomad",
-    "files": {
-      "model.sc": {
-        "path": "cars/10_aegis_nomad/model.sc",
-        "sha256": "1f5d8ae463b21f4e6a4339163172562dc22b9ff103db9c48e4d9b5aa6d94cd95"
-      },
-      "model.json": {
-        "path": "cars/10_aegis_nomad/model.json",
-        "sha256": "1037dc95fceca11024b68e9bbc5b1c95f60fd1cbe89777baf15d96b75968dd1b"
-      },
-      "model.step": {
-        "path": "cars/10_aegis_nomad/model.step",
-        "sha256": "fd19a69fd207637683c94635eff1180dc269ce7ef70fee5a0db255e75592f467"
-      },
-      "model.stl": {
-        "path": "cars/10_aegis_nomad/model.stl",
-        "sha256": "7383e9b983c6184ac8dbb945a0cf0e9a90f82a34faac6f58c7044ec0df3fd537"
-      },
-      "model.glb": {
-        "path": "cars/10_aegis_nomad/model.glb",
-        "sha256": "85ce25691e3060e536c4944bf2ae6480dd098bf83b43c5d2fd89d528666254b8"
-      },
-      "parts.json": {
-        "path": "cars/10_aegis_nomad/parts.json",
-        "sha256": "924c33837cb51679ca6da4337d1f76e739dcb9790b00069a6411b787136f1d63"
-      },
-      "checks.json": {
-        "path": "cars/10_aegis_nomad/checks.json",
-        "sha256": "88f472cb1a333f264c2bb25a5813747c362fb85f592e47eaa65f6c8aa7799bcc"
-      },
-      "measurements.json": {
-        "path": "cars/10_aegis_nomad/measurements.json",
-        "sha256": "88c3de8a65211621702de085ae2eebd577c3755cfdc655621369576f8fece441"
-      },
-      "compare_draft_vs_cad.png": {
-        "path": "cars/10_aegis_nomad/compare_draft_vs_cad.png",
-        "sha256": "8f1e1aae7caeab17ef606739749f5f61ae1c42ec1530a355de7422aa82d74cdc"
-      },
-      "cad_parts_and_overlay.png": {
-        "path": "cars/10_aegis_nomad/cad_parts_and_overlay.png",
-        "sha256": "8ae0ebab2864d67214d9e6b9f713e319c7dc98a7893bb99e7dc43fe130d7d09f"
-      }
-    }
+  "files": {
+   "model.sc": {
+    "path": "cars/01_kairo01/model.sc",
+    "sha256": "9528e42b7297ebfc0db83581b95c4c57d3e1db155b89bf77bd4c2dc4d8f85164"
+   },
+   "model.json": {
+    "path": "cars/01_kairo01/model.json",
+    "sha256": "28a264e0786a15ae25dc8ffa5cc8ab08fdf20c675cb3991b4067bfd9c6f54f3d"
+   },
+   "model.step": {
+    "path": "cars/01_kairo01/model.step",
+    "sha256": "da5780c53ad8c752ef93f29fb30a43a3aea9f7e37f866d5122ff72c13919580f"
+   },
+   "model.stl": {
+    "path": "cars/01_kairo01/model.stl",
+    "sha256": "d2306edf5815c1d10c5b80067e941b368eef7a4fe75f143ce200dd39f2e780f0"
+   },
+   "model.glb": {
+    "path": "cars/01_kairo01/model.glb",
+    "sha256": "38da4e491eef1e3a78ea56f9360f16ecbb90bf928e1f78a0c8afd9fdf27da62f"
+   },
+   "draft.glb": {
+    "path": "cars/01_kairo01/draft.glb",
+    "sha256": "3c769e5614e4c2aa06dabbf4b82338faf713adc8ab3f32ce3ddf494a02cf162b"
+   },
+   "checks.json": {
+    "path": "cars/01_kairo01/checks.json",
+    "sha256": "84197d5b71510ff6a796f9dc5d9e74f74f18966be5a269066f5f5f773afe5da6"
+   },
+   "measurements.json": {
+    "path": "cars/01_kairo01/measurements.json",
+    "sha256": "0400fc2088b2a5d81ff6790dfbec6c1f9e113ebab00093c74045dbd4e6f59790"
+   },
+   "parts.json": {
+    "path": "cars/01_kairo01/parts.json",
+    "sha256": "70f41a8f9c0eeba1a710b9e5d564ee14119fe1d163720d42ae1840e933fe3a7c"
+   },
+   "compare_draft_vs_cad.png": {
+    "path": "cars/01_kairo01/compare_draft_vs_cad.png",
+    "sha256": "c7dc6914d82296801b06d5ca9633db291b668c3c7fc1d478c253fd067b54cfa6"
+   },
+   "cad_parts_and_overlay.png": {
+    "path": "cars/01_kairo01/cad_parts_and_overlay.png",
+    "sha256": "3df94245bd41ce22be6427290352a5f57646c59fec6ed9ec78ee8beddc927a8b"
+   }
   }
+ },
+ {
+  "id": "02",
+  "no": 2,
+  "group": "tri",
+  "name": "MANTA-RAY X",
+  "full": "MANTA-RAY X (Submersible Hydro-Wing Stealth Interceptor)",
+  "valid_solids": 138,
+  "dimensions_xyz_mm": [
+   199.0,
+   70.0,
+   177.12233491618383
+  ],
+  "iou": {
+   "top": 0.9413456942929621,
+   "side": 0.9279421730291394,
+   "front": 0.9222380604712073
+  },
+  "path": "cars/02_manta",
+  "img": "img/02.jpg",
+  "sizes": {
+   "model.step": 1358818,
+   "model.stl": 4085284,
+   "model.glb": 1444212,
+   "model.sc": 311382
+  },
+  "files": {
+   "model.sc": {
+    "path": "cars/02_manta/model.sc",
+    "sha256": "4aca30ddf1a257c7f8dd46dcf075e551f01136c47e93b1510445397f6f3f5d5a"
+   },
+   "model.json": {
+    "path": "cars/02_manta/model.json",
+    "sha256": "4a5702dceb5e08d6d3266915ee6c90125d2344a5e5bf5aa446612f50e6981bfe"
+   },
+   "model.step": {
+    "path": "cars/02_manta/model.step",
+    "sha256": "990207811b0a7b6e0cdce0c4f10a64b5a7bbfefcb56c8b5c9e966da608a22ded"
+   },
+   "model.stl": {
+    "path": "cars/02_manta/model.stl",
+    "sha256": "3200a7a2e722007ed033226e5ff072f021d360d73e53cdc4b744dec88678cad2"
+   },
+   "model.glb": {
+    "path": "cars/02_manta/model.glb",
+    "sha256": "16e3798eb624abfae640f7978a56fd8e6a942db4a7a7f59f628a5b467f5d027f"
+   },
+   "draft.glb": {
+    "path": "cars/02_manta/draft.glb",
+    "sha256": "ab109201ed76efeae0f4e229c900e15d04d1536b76a4313b732195985cf1d7be"
+   },
+   "checks.json": {
+    "path": "cars/02_manta/checks.json",
+    "sha256": "f284ed2b4e7654e040d48f1aabf3ed3e604f7683c9e8fc7b05943b436ddd92f1"
+   },
+   "measurements.json": {
+    "path": "cars/02_manta/measurements.json",
+    "sha256": "943cee2cd337322b2354e39f2ed232b04bc0c2c156a48e04d0fd7eb478ea12a0"
+   },
+   "parts.json": {
+    "path": "cars/02_manta/parts.json",
+    "sha256": "2969f00fadd0b9c72699e5a3f6a484ca8e7e021f60e0d3d3bee7b6559f2e960f"
+   },
+   "compare_draft_vs_cad.png": {
+    "path": "cars/02_manta/compare_draft_vs_cad.png",
+    "sha256": "107ef0fc8a4dd5ab9a33eb9015f5deebadc917c0760a53af848316f74f6c52a7"
+   },
+   "cad_parts_and_overlay.png": {
+    "path": "cars/02_manta/cad_parts_and_overlay.png",
+    "sha256": "15428a0379751b21de9aebaa97086605b777c574332dc3b1d31a444619008680"
+   }
+  }
+ },
+ {
+  "id": "03",
+  "no": 3,
+  "group": "tri",
+  "name": "KABUTO",
+  "full": "KABUTO-6X6 (Armored Triphibious 6x6 Dropship Truck)",
+  "valid_solids": 250,
+  "dimensions_xyz_mm": [
+   148.99827444866332,
+   100.59758538819953,
+   189.5
+  ],
+  "iou": {
+   "top": 0.9053498600559776,
+   "side": 0.9130584459033563,
+   "front": 0.8888072447074711
+  },
+  "path": "cars/03_kabuto",
+  "img": "img/03.jpg",
+  "sizes": {
+   "model.step": 1766037,
+   "model.stl": 4563584,
+   "model.glb": 1573996,
+   "model.sc": 385859
+  },
+  "files": {
+   "model.sc": {
+    "path": "cars/03_kabuto/model.sc",
+    "sha256": "484c5ec9acf6e65999c19e8e06d8bc64b1349287ee8d99a31010959a69c202c2"
+   },
+   "model.json": {
+    "path": "cars/03_kabuto/model.json",
+    "sha256": "39d9bf4a19dc38a2203c3fef626623df49af047ec2df5aabe1c5088312995ede"
+   },
+   "model.step": {
+    "path": "cars/03_kabuto/model.step",
+    "sha256": "4686a2c3416ba4b962d33ff7706c6a3a664169932848713d9732568634b849cf"
+   },
+   "model.stl": {
+    "path": "cars/03_kabuto/model.stl",
+    "sha256": "0a5b14508275479a1483140cc1098de856eee68d0ae7cb2378987e7321960177"
+   },
+   "model.glb": {
+    "path": "cars/03_kabuto/model.glb",
+    "sha256": "db225b5943fa6b91aea0815958cd30ae256714bc13b74749ddeb25892285c753"
+   },
+   "draft.glb": {
+    "path": "cars/03_kabuto/draft.glb",
+    "sha256": "5eabf209b4239088ab4a6c90fe8e39fc1fd4c889d1f2c5246da9936937947e3a"
+   },
+   "checks.json": {
+    "path": "cars/03_kabuto/checks.json",
+    "sha256": "48aefcd14ccc025682800b32cbae3ee7cf5dd1f27bfb97b7d33606f03549d0e1"
+   },
+   "measurements.json": {
+    "path": "cars/03_kabuto/measurements.json",
+    "sha256": "3f2b14d71e3fbc59989d0dccc48852426683eff6a1fc7f0b277f299f5a7d5324"
+   },
+   "parts.json": {
+    "path": "cars/03_kabuto/parts.json",
+    "sha256": "2b75a88a963a2273ba7ac9f06dfd4b706387fd7a2505f92307d774f7a8f987fe"
+   },
+   "compare_draft_vs_cad.png": {
+    "path": "cars/03_kabuto/compare_draft_vs_cad.png",
+    "sha256": "69564b6c62c3cf1baae97a1770627d3cd21704f986b64b5aa7252f6f129d36ae"
+   },
+   "cad_parts_and_overlay.png": {
+    "path": "cars/03_kabuto/cad_parts_and_overlay.png",
+    "sha256": "5e2ae62379dcfc3891c0a3ad1b91068034552aca10f490aae44ac3f82c7255d3"
+   }
+  }
+ },
+ {
+  "id": "04",
+  "no": 4,
+  "group": "tri",
+  "name": "SUZUME",
+  "full": "SUZUME-KEI (Shibuya Micro Triphibious Kei-Car)",
+  "valid_solids": 127,
+  "dimensions_xyz_mm": [
+   128.0,
+   129.0,
+   190.0
+  ],
+  "iou": {
+   "top": 0.951199653825569,
+   "side": 0.9555905160234832,
+   "front": 0.9329111790624323
+  },
+  "path": "cars/04_suzume",
+  "img": "img/04.jpg",
+  "sizes": {
+   "model.step": 1272938,
+   "model.stl": 3271684,
+   "model.glb": 1167116,
+   "model.sc": 304392
+  },
+  "files": {
+   "model.sc": {
+    "path": "cars/04_suzume/model.sc",
+    "sha256": "70ebd7c2561ed77f166f1176516dab5274c39683cd8d352b7ba3854fcfcb179b"
+   },
+   "model.json": {
+    "path": "cars/04_suzume/model.json",
+    "sha256": "5aff97af73a18eba53e53f06985f4d84b193e0cea2f2bad66f7e29d6c417b3cb"
+   },
+   "model.step": {
+    "path": "cars/04_suzume/model.step",
+    "sha256": "d10d32bc619bfb1ab4da286ce178bdcd86cd1903fcbb14a642e842f60773ef86"
+   },
+   "model.stl": {
+    "path": "cars/04_suzume/model.stl",
+    "sha256": "53b182601ded961287b8e97c13d33a6ce2238cc9afda329f87de5afc56704ac1"
+   },
+   "model.glb": {
+    "path": "cars/04_suzume/model.glb",
+    "sha256": "d6bcd59609dea15f129c9dc12c9884a968bea7c2dd234009ca8768204e5b0c60"
+   },
+   "draft.glb": {
+    "path": "cars/04_suzume/draft.glb",
+    "sha256": "8fd385d40fcad9c32c1aba8a1462ed1df7e1d90ba24c5dc9df6a938f7b27ac82"
+   },
+   "checks.json": {
+    "path": "cars/04_suzume/checks.json",
+    "sha256": "55673a28aaa1152c646f3fc3f0dec0b466f24031702fb5534efcf8156549a11d"
+   },
+   "measurements.json": {
+    "path": "cars/04_suzume/measurements.json",
+    "sha256": "7d3065997da307455eee1c910624ba64997765b28bcb27d24bf484cf02d3630f"
+   },
+   "parts.json": {
+    "path": "cars/04_suzume/parts.json",
+    "sha256": "9c39cd088037fc1c81edb3f886ee83c4dbb33e9c351e5590b66936a460fc1934"
+   },
+   "compare_draft_vs_cad.png": {
+    "path": "cars/04_suzume/compare_draft_vs_cad.png",
+    "sha256": "f632bd24e7e270ac15d1be6820e0673434347f796abf5eb37cdb25045cc42ce2"
+   },
+   "cad_parts_and_overlay.png": {
+    "path": "cars/04_suzume/cad_parts_and_overlay.png",
+    "sha256": "f37fbb596d625a190513f36c03c5885b5177ae01415250969ef771ff8b9032c1"
+   }
+  }
+ },
+ {
+  "id": "05",
+  "no": 5,
+  "group": "tri",
+  "name": "ORCA",
+  "full": "ORCA-DIVER (Deep-Sea & Stratosphere Recon SUV)",
+  "valid_solids": 121,
+  "dimensions_xyz_mm": [
+   103.0,
+   85.0,
+   198.0
+  ],
+  "iou": {
+   "top": 0.9460227839514793,
+   "side": 0.9195170808294083,
+   "front": 0.8993891710952514
+  },
+  "path": "cars/05_orca",
+  "img": "img/05.jpg",
+  "sizes": {
+   "model.step": 1046343,
+   "model.stl": 5168284,
+   "model.glb": 1805124,
+   "model.sc": 260252
+  },
+  "files": {
+   "model.sc": {
+    "path": "cars/05_orca/model.sc",
+    "sha256": "c2dc33458187a5c6b3c9e87acecd1fbcf30f730d3a54a410a96967359798243e"
+   },
+   "model.json": {
+    "path": "cars/05_orca/model.json",
+    "sha256": "3e0ce3833722539823775b5f289a7b248401665b523d205cb45b819ae29d93ab"
+   },
+   "model.step": {
+    "path": "cars/05_orca/model.step",
+    "sha256": "0aac7639267fde0d1b4255487761e889de7611d6536b0f8873c8eafbbe598077"
+   },
+   "model.stl": {
+    "path": "cars/05_orca/model.stl",
+    "sha256": "2ca60eeda4513d094e8686dde069318aa5da296a6c316c1941ef04663773a687"
+   },
+   "model.glb": {
+    "path": "cars/05_orca/model.glb",
+    "sha256": "7ecfe1e350c5fab41cd9f593132952cad556fb0e323fa7cc02b583a04f6c5f7b"
+   },
+   "draft.glb": {
+    "path": "cars/05_orca/draft.glb",
+    "sha256": "465f057fb9b36df97e9f20f6a2758466701254d1737f0ccaa82d8582d49a5bf5"
+   },
+   "checks.json": {
+    "path": "cars/05_orca/checks.json",
+    "sha256": "60d4dd1f95e8e769e3615c651b157bbc9a2fba09a87b5b5a7299d62e6fbd5c7d"
+   },
+   "measurements.json": {
+    "path": "cars/05_orca/measurements.json",
+    "sha256": "01596c63a49cae88d941db4ad36fec248391d2ae6b0723e9a29b664856432f7e"
+   },
+   "parts.json": {
+    "path": "cars/05_orca/parts.json",
+    "sha256": "a12c82027b3ef0be503083bad4772bbf1cfbe187932f06dc6dc73ae31335c311"
+   },
+   "compare_draft_vs_cad.png": {
+    "path": "cars/05_orca/compare_draft_vs_cad.png",
+    "sha256": "d8b15f039cc68deb0041366f5ef4e45679a95415449b53aba6f24efa6f07796f"
+   },
+   "cad_parts_and_overlay.png": {
+    "path": "cars/05_orca/cad_parts_and_overlay.png",
+    "sha256": "1b6eac46bf49b4426f28a7464df80942b6d5b02840a4aaac1fccb8feae36a096"
+   }
+  }
+ },
+ {
+  "id": "06",
+  "no": 6,
+  "group": "tri",
+  "name": "RAIJU",
+  "full": "RAIJU-T3 (Enclosed Triphibious Cyber Tilt-Rotor Trike)",
+  "valid_solids": 111,
+  "dimensions_xyz_mm": [
+   150.0,
+   96.5,
+   200.0
+  ],
+  "iou": {
+   "top": 0.8812513235284072,
+   "side": 0.9072412383677272,
+   "front": 0.8929065064928416
+  },
+  "path": "cars/06_raiju",
+  "img": "img/06.jpg",
+  "sizes": {
+   "model.step": 901465,
+   "model.stl": 6220284,
+   "model.glb": 2225808,
+   "model.sc": 233991
+  },
+  "files": {
+   "model.sc": {
+    "path": "cars/06_raiju/model.sc",
+    "sha256": "483305fbdb517ab3bff85a53d7f6519ee9201c65133b9fd461d2036f783351ca"
+   },
+   "model.json": {
+    "path": "cars/06_raiju/model.json",
+    "sha256": "d186a899324332e0e23b044d3118953fc8c1c15029dddb547f59706929952148"
+   },
+   "model.step": {
+    "path": "cars/06_raiju/model.step",
+    "sha256": "47a3aa247d62b59e115ded3da7486852672c37cf1c40c7607629473630cc117d"
+   },
+   "model.stl": {
+    "path": "cars/06_raiju/model.stl",
+    "sha256": "09d2624d774170be4a0e28ac8779c05ebee1a6f34524d3af09e5747be6501635"
+   },
+   "model.glb": {
+    "path": "cars/06_raiju/model.glb",
+    "sha256": "3dbfc66ba6bc28af28781349b1554aa9d9a414859825927f4f2432ae67a5a77a"
+   },
+   "draft.glb": {
+    "path": "cars/06_raiju/draft.glb",
+    "sha256": "17134838036430f2a6e1e840aae23d4bf9e4f7964f9269ffaa2ed54d3f4da7cf"
+   },
+   "checks.json": {
+    "path": "cars/06_raiju/checks.json",
+    "sha256": "b2c728044a353457dcfe51eb7d011fd42df001c6c55e796544695393ceca7d86"
+   },
+   "measurements.json": {
+    "path": "cars/06_raiju/measurements.json",
+    "sha256": "22871447b6524bd22896fece334ebd23ad9465bfb17ff7e32fd3a6e13b5d7f5a"
+   },
+   "parts.json": {
+    "path": "cars/06_raiju/parts.json",
+    "sha256": "ce5c89a5a8254f69e6feb834195de7eb63be2dd2caea514aa78dde7d38dda43a"
+   },
+   "compare_draft_vs_cad.png": {
+    "path": "cars/06_raiju/compare_draft_vs_cad.png",
+    "sha256": "c92676df39ddbc91a02f0d8722148c610bfe1edb16d446b189e1f79d37863367"
+   },
+   "cad_parts_and_overlay.png": {
+    "path": "cars/06_raiju/cad_parts_and_overlay.png",
+    "sha256": "aeb09fd090c83a46d67f7e3881e2545b7657a402a3f016dfc9152efb5711b671"
+   }
+  }
+ },
+ {
+  "id": "07",
+  "no": 7,
+  "group": "tri",
+  "name": "YAMATO",
+  "full": "YAMATO-H7 (Neo-Osaka Amphibious Hover-Crawler Van)",
+  "valid_solids": 137,
+  "dimensions_xyz_mm": [
+   130.76,
+   102.51523812897787,
+   198.0000002
+  ],
+  "iou": {
+   "top": 0.9512850460220156,
+   "side": 0.9527816980466369,
+   "front": 0.8571141882400161
+  },
+  "path": "cars/07_yamato",
+  "img": "img/07.jpg",
+  "sizes": {
+   "model.step": 1117407,
+   "model.stl": 7137784,
+   "model.glb": 2561532,
+   "model.sc": 283712
+  },
+  "files": {
+   "model.sc": {
+    "path": "cars/07_yamato/model.sc",
+    "sha256": "f5741b960a5878c0b0bab88c53d4eccdcda19a1dd00928ef5cd9d3199b0dc635"
+   },
+   "model.json": {
+    "path": "cars/07_yamato/model.json",
+    "sha256": "47f55bb715e88fd522b0e6ccdf4c01a90a37f51a404905e1bf4c316a0077dbbb"
+   },
+   "model.step": {
+    "path": "cars/07_yamato/model.step",
+    "sha256": "0aa1c215fd45a7ce64ca1bb429b6a27d9e7e3e4661dace1c6359676c07afb1f4"
+   },
+   "model.stl": {
+    "path": "cars/07_yamato/model.stl",
+    "sha256": "cab6262b4fc0d1db4206d639383d73db19f1708782505b20b1d98a6c715fd431"
+   },
+   "model.glb": {
+    "path": "cars/07_yamato/model.glb",
+    "sha256": "a6afff22a4915dbf07d003b1c0a80cf19f1e70842ce338b81a1a8007fe52d1c6"
+   },
+   "draft.glb": {
+    "path": "cars/07_yamato/draft.glb",
+    "sha256": "ba8eefd124566cf6e7c8f5f95fdf670486114add6104ce9878e504bfb00d5a60"
+   },
+   "checks.json": {
+    "path": "cars/07_yamato/checks.json",
+    "sha256": "ce9030744378f6a4da196f2c6100c4b6945bb8303ad8b5fef0402829f2ab341b"
+   },
+   "measurements.json": {
+    "path": "cars/07_yamato/measurements.json",
+    "sha256": "2a4e8b8861dc52bec3480a95ef26ae80169b8cb3422fecfc9bf53e154e081526"
+   },
+   "parts.json": {
+    "path": "cars/07_yamato/parts.json",
+    "sha256": "223b676f20f578857ddaea9d274734f129d8b662ae08ef79a70f1539d1e9ac26"
+   },
+   "compare_draft_vs_cad.png": {
+    "path": "cars/07_yamato/compare_draft_vs_cad.png",
+    "sha256": "3c5a5fe45ea20a1ce7e59790b3fba1d697cf64f220127dc26f6f8fc9b8c3d15d"
+   },
+   "cad_parts_and_overlay.png": {
+    "path": "cars/07_yamato/cad_parts_and_overlay.png",
+    "sha256": "bf3b3e5c1b46e6b09b3934d366eacf8e02885691c2e9eb3e3bba926f506f8593"
+   }
+  }
+ },
+ {
+  "id": "08",
+  "no": 8,
+  "group": "tri",
+  "name": "DRAGONFLY",
+  "full": "DRAGONFLY-GT (Tandem-Wing Amphibious Cyber Buggy)",
+  "valid_solids": 111,
+  "dimensions_xyz_mm": [
+   126.05,
+   87.93673960058801,
+   198.0000001
+  ],
+  "iou": {
+   "top": 0.9129846550497299,
+   "side": 0.9461194147056514,
+   "front": 0.8785772233675953
+  },
+  "path": "cars/08_dragonfly",
+  "img": "img/08.jpg",
+  "sizes": {
+   "model.step": 1693872,
+   "model.stl": 27028684,
+   "model.glb": 9581628,
+   "model.sc": 418282
+  },
+  "files": {
+   "model.sc": {
+    "path": "cars/08_dragonfly/model.sc",
+    "sha256": "2ab423b121523a6b7739d3084d9ffd063e5b2dea683f1d87161e5ac226ee8ff9"
+   },
+   "model.json": {
+    "path": "cars/08_dragonfly/model.json",
+    "sha256": "1f3779c7b2f1c1986ad43f56269136ef8763221a90670126f50b9a92d3da1647"
+   },
+   "model.step": {
+    "path": "cars/08_dragonfly/model.step",
+    "sha256": "5d35df87719a111d64d5035fb96b78fb5ccbfc84600e4b37b9da5d17f5e6e5a0"
+   },
+   "model.stl": {
+    "path": "cars/08_dragonfly/model.stl",
+    "sha256": "eef277017827fa0a00f542c85d464992b7735a1a69f600a2d88a4bd88bb10ab1"
+   },
+   "model.glb": {
+    "path": "cars/08_dragonfly/model.glb",
+    "sha256": "8316bcb2bde9c8a955f27a9202ed12cc40aead0ce80889e4be18d9476780b32e"
+   },
+   "draft.glb": {
+    "path": "cars/08_dragonfly/draft.glb",
+    "sha256": "0e2ff3ab593db189b6942989ff10f085d48162ad4a04233ff235b5d0c2965023"
+   },
+   "checks.json": {
+    "path": "cars/08_dragonfly/checks.json",
+    "sha256": "a0869eb85533256b562727267c1017a0a1f82d42c87c0279031c0511fd6a805d"
+   },
+   "measurements.json": {
+    "path": "cars/08_dragonfly/measurements.json",
+    "sha256": "7201c88e4370b95409be930a051c9cba8232fb88bec9b31ae84499ecce9e56c4"
+   },
+   "parts.json": {
+    "path": "cars/08_dragonfly/parts.json",
+    "sha256": "b67a2b7635a202bb3b1c08218fbf9a8212b170cf98ca12fc40d476e54afebfb1"
+   },
+   "compare_draft_vs_cad.png": {
+    "path": "cars/08_dragonfly/compare_draft_vs_cad.png",
+    "sha256": "8fd37aadae3a3ba0deb29af8950bcc9849f10c9830c9e98b0f04ed606182999b"
+   },
+   "cad_parts_and_overlay.png": {
+    "path": "cars/08_dragonfly/cad_parts_and_overlay.png",
+    "sha256": "27d8e2242b87e84e25d3ae5a43c8830476dceab8286f02a416122059bc3b0f5f"
+   }
+  }
+ },
+ {
+  "id": "09",
+  "no": 9,
+  "group": "tri",
+  "name": "SHARK JET99",
+  "full": "SHARK-JET 99 (Triphibious Hydroplane & Sky-Racer Wedge)",
+  "valid_solids": 104,
+  "dimensions_xyz_mm": [
+   152.6,
+   62.957183274887555,
+   197.9
+  ],
+  "iou": {
+   "top": 0.9576606690594488,
+   "side": 0.9445169211879365,
+   "front": 0.894869680385836
+  },
+  "path": "cars/09_shark_jet99",
+  "img": "img/09.jpg",
+  "sizes": {
+   "model.step": 767776,
+   "model.stl": 22885884,
+   "model.glb": 8185900,
+   "model.sc": 212475
+  },
+  "files": {
+   "model.sc": {
+    "path": "cars/09_shark_jet99/model.sc",
+    "sha256": "fbe15c8cef0afafbf159df82d2599d83315337f22472d246b6a4b8473e608fb1"
+   },
+   "model.json": {
+    "path": "cars/09_shark_jet99/model.json",
+    "sha256": "96228fc97e5931634555f544b2b82ea60ddfb7ff56df7eb09a4bf4d76e5708a1"
+   },
+   "model.step": {
+    "path": "cars/09_shark_jet99/model.step",
+    "sha256": "129d9968fbaa491a59d7173da2747b7287e302aa83ebdc8258f927546b5a8b14"
+   },
+   "model.stl": {
+    "path": "cars/09_shark_jet99/model.stl",
+    "sha256": "7d45b456b2ba04db1e80dfe55bc3bc224ad48c720981611d8210b83e70fc02fa"
+   },
+   "model.glb": {
+    "path": "cars/09_shark_jet99/model.glb",
+    "sha256": "52202b9a63e8cd395bf8535ce50cfdcba8478d265ead60fec995a6c9fac57914"
+   },
+   "draft.glb": {
+    "path": "cars/09_shark_jet99/draft.glb",
+    "sha256": "c55d66eac97a00ae0ea5f0159f57898d528d8f46481359f0a611460d4f14dcc6"
+   },
+   "checks.json": {
+    "path": "cars/09_shark_jet99/checks.json",
+    "sha256": "7287ab68c194e3720711fe7bdf6945b507c4fe4af3490b479b431689ba330429"
+   },
+   "measurements.json": {
+    "path": "cars/09_shark_jet99/measurements.json",
+    "sha256": "77bcd0f8ebb593ef99f3ea6fe6c9f22cad172d28b7aa8e98a16189a72e9f2a72"
+   },
+   "parts.json": {
+    "path": "cars/09_shark_jet99/parts.json",
+    "sha256": "f3fe28e42661214984e8d2f93b5590a9ee25611f65211bd5a31f5c5096f2170e"
+   },
+   "compare_draft_vs_cad.png": {
+    "path": "cars/09_shark_jet99/compare_draft_vs_cad.png",
+    "sha256": "11e1bbf4b0351bce3a39fa0d7cda183d9e8051e422ec1a8d7aff02097de6f96b"
+   },
+   "cad_parts_and_overlay.png": {
+    "path": "cars/09_shark_jet99/cad_parts_and_overlay.png",
+    "sha256": "b7c2f8e32530e961375847048e4f5c69f3ff1cbc2f66fd050725605e6a61a88d"
+   }
+  }
+ },
+ {
+  "id": "10",
+  "no": 10,
+  "group": "tri",
+  "name": "AEGIS NOMAD",
+  "full": "AEGIS-NOMAD 10 (All-Weather Arctic/Ocean/Air Command Rig)",
+  "valid_solids": 121,
+  "dimensions_xyz_mm": [
+   123.44,
+   105.19628644725483,
+   198.0000001
+  ],
+  "iou": {
+   "top": 0.9037694104997622,
+   "side": 0.9184511516696454,
+   "front": 0.8859254933519446
+  },
+  "path": "cars/10_aegis_nomad",
+  "img": "img/10.jpg",
+  "sizes": {
+   "model.step": 1594826,
+   "model.stl": 33095684,
+   "model.glb": 11938020,
+   "model.sc": 424325
+  },
+  "files": {
+   "model.sc": {
+    "path": "cars/10_aegis_nomad/model.sc",
+    "sha256": "1f5d8ae463b21f4e6a4339163172562dc22b9ff103db9c48e4d9b5aa6d94cd95"
+   },
+   "model.json": {
+    "path": "cars/10_aegis_nomad/model.json",
+    "sha256": "1037dc95fceca11024b68e9bbc5b1c95f60fd1cbe89777baf15d96b75968dd1b"
+   },
+   "model.step": {
+    "path": "cars/10_aegis_nomad/model.step",
+    "sha256": "fd19a69fd207637683c94635eff1180dc269ce7ef70fee5a0db255e75592f467"
+   },
+   "model.stl": {
+    "path": "cars/10_aegis_nomad/model.stl",
+    "sha256": "7383e9b983c6184ac8dbb945a0cf0e9a90f82a34faac6f58c7044ec0df3fd537"
+   },
+   "model.glb": {
+    "path": "cars/10_aegis_nomad/model.glb",
+    "sha256": "85ce25691e3060e536c4944bf2ae6480dd098bf83b43c5d2fd89d528666254b8"
+   },
+   "draft.glb": {
+    "path": "cars/10_aegis_nomad/draft.glb",
+    "sha256": "b9b60da51109d0bc824c03c9a9b653b3e8192122d0fc4df036ac10f17df9329c"
+   },
+   "checks.json": {
+    "path": "cars/10_aegis_nomad/checks.json",
+    "sha256": "88f472cb1a333f264c2bb25a5813747c362fb85f592e47eaa65f6c8aa7799bcc"
+   },
+   "measurements.json": {
+    "path": "cars/10_aegis_nomad/measurements.json",
+    "sha256": "88c3de8a65211621702de085ae2eebd577c3755cfdc655621369576f8fece441"
+   },
+   "parts.json": {
+    "path": "cars/10_aegis_nomad/parts.json",
+    "sha256": "924c33837cb51679ca6da4337d1f76e739dcb9790b00069a6411b787136f1d63"
+   },
+   "compare_draft_vs_cad.png": {
+    "path": "cars/10_aegis_nomad/compare_draft_vs_cad.png",
+    "sha256": "8f1e1aae7caeab17ef606739749f5f61ae1c42ec1530a355de7422aa82d74cdc"
+   },
+   "cad_parts_and_overlay.png": {
+    "path": "cars/10_aegis_nomad/cad_parts_and_overlay.png",
+    "sha256": "8ae0ebab2864d67214d9e6b9f713e319c7dc98a7893bb99e7dc43fe130d7d09f"
+   }
+  }
+ }
 ]
